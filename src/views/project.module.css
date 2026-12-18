@@ -85,7 +85,7 @@
   top: clamp(90px, 14vh, 140px);
 }
 
-.say h3 {
+.say h2 {
   font-size: var(--text-h3);
   line-height: 1.04;
 }

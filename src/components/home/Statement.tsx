@@ -20,6 +20,14 @@ export function Statement({ text }: { text: string }) {
       const tick = () => {
         const height = window.innerHeight;
         const box = element.getBoundingClientRect();
+        if (box.top > height || box.bottom < 0) {
+          words.forEach((word, i) => {
+            if (shown[i] === 1) return;
+            shown[i] = 1;
+            word.style.opacity = "1";
+          });
+          return;
+        }
         const progress =
           clamp((height * 0.86 - box.top) / (box.height + height * 0.32), 0, 1) *
           (words.length + 3);

@@ -12,7 +12,7 @@
   gap: 20px clamp(30px, 8vw, 140px);
 }
 
-.scene h3 {
+.scene h2 {
   font-size: clamp(36px, 5.2vw, 90px);
   line-height: 0.98;
 }

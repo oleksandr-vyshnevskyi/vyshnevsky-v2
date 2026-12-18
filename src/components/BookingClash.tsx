@@ -172,7 +172,7 @@ export function BookingClash({ text }: { text: SceneText }) {
   return (
     <section className={styles.scene}>
       <header>
-        <h3>{text.title}</h3>
+        <h2>{text.title}</h2>
         <p>{text.text}</p>
       </header>
       <div ref={board} className={styles.board} style={{ "--n": NIGHTS } as CSSProperties}>

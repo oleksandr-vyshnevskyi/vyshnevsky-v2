@@ -32,7 +32,7 @@ export function LanguageSwitch({ locale, label, className }: LanguageSwitchProps
       href={href}
       hrefLang={next}
       lang={next}
-      aria-label={label}
+      aria-label={`${next.toUpperCase()}, ${label}`}
       className={className}
       onClick={onClick}
     >

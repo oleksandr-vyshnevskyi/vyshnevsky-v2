@@ -1,10 +1,22 @@
 export type Uniforms = Record<string, WebGLUniformLocation | null>;
 
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+let support: boolean | undefined;
+
 export function supportsWebGL2() {
+  if (support !== undefined) return support;
   try {
-    return !!document.createElement("canvas").getContext("webgl2");
+    if (localStorage.getItem("ov-webgl") === "force") return (support = true);
+  } catch {}
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (!gl) return (support = false);
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return (support = !SOFTWARE.test(renderer));
   } catch {
-    return false;
+    return (support = false);
   }
 }
 
