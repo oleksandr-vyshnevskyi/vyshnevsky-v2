@@ -36,7 +36,7 @@ export function Closing({ locale, text, cv }: ClosingProps) {
           </div>
         </div>
         <div className={styles.mark} aria-hidden="true">
-          <Logo power={0.62} introFrom={92} />
+          <Logo power={0.62} intro={{ from: 92, rest: "visible" }} tint />
         </div>
       </div>
       <div className={styles.base}>

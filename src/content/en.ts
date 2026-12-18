@@ -53,6 +53,7 @@ export const en: Dictionary = {
     inside: "What is inside",
     next: "Next project",
     screen: "screen",
+    zoom: "Enlarge",
     screens: "Choose a screen",
     imageMissing: "The picture did not load",
   },

@@ -163,7 +163,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
           {mode === "list" && (
             <ul className={styles.rows}>
               {items.map((item) => (
-                <li key={item.slug} data-string="row">
+                <li key={item.slug} data-string="row" data-preview={item.image}>
                   <Link href={item.href} data-transition="sheet">
                     <b>{item.name}</b>
                     <span>{item.kind}</span>

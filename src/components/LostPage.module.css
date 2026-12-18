@@ -8,11 +8,18 @@
   padding: clamp(100px, 13vh, 140px) var(--pad) var(--pad);
 }
 
-.code {
-  font-size: clamp(150px, 32vw, 600px);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 0.75;
+.mark {
+  padding: 20px 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .lost h1 {

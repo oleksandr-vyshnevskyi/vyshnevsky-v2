@@ -1,16 +1,16 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
-import type { Shot } from "@/content/types";
-import { Picture } from "./Picture";
+import { useId, useState } from "react";
 import styles from "@/views/project.module.css";
+import { ShotFrame, type ShotImage } from "./ShotFrame";
 
 type ChapterShotsProps = {
   title: string;
   text: string;
-  shots: (Shot & { src: string; label: string })[];
+  shots: ShotImage[];
   tabs?: string[];
   tabsLabel: string;
+  zoomLabel: string;
   crop?: string;
   missing: string;
 };
@@ -21,12 +21,12 @@ export function ChapterShots({
   shots,
   tabs,
   tabsLabel,
+  zoomLabel,
   crop,
   missing,
 }: ChapterShotsProps) {
   const [shown, setShown] = useState(0);
   const panel = useId();
-  const full = crop === "none";
 
   return (
     <li className={styles.chapter}>
@@ -50,25 +50,15 @@ export function ChapterShots({
           </div>
         )}
       </div>
-      <figure
+      <ShotFrame
         id={panel}
-        className={styles.shot}
-        data-full={full || undefined}
-        style={crop && !full ? ({ "--crop": crop } as CSSProperties) : undefined}
-      >
-        {shots.map((shot, index) => (
-          <Picture
-            key={shot.file}
-            src={shot.src}
-            alt={shot.label}
-            width={shot.width}
-            height={shot.height}
-            sizes="(max-width: 760px) 100vw, 64vw"
-            hidden={index !== shown}
-            missing={missing}
-          />
-        ))}
-      </figure>
+        images={shots}
+        shown={shown}
+        sizes="(max-width: 760px) 100vw, 64vw"
+        crop={crop}
+        missing={missing}
+        zoomLabel={zoomLabel}
+      />
     </li>
   );
 }

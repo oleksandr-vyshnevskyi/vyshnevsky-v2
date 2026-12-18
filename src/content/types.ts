@@ -32,6 +32,7 @@ export type Dictionary = {
     next: string;
     screen: string;
     screens: string;
+    zoom: string;
     imageMissing: string;
   };
   projects: { title: string };

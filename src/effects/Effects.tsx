@@ -10,6 +10,7 @@ import { takePlace } from "@/lib/place";
 import { getLenis, scrollToY, setLenis } from "@/lib/scroll";
 import { trackFill } from "./fill";
 import { restLips, trackLips } from "./lips";
+import { trackPreview } from "./preview";
 import { trackStrings } from "./strings";
 
 function smoothScroll() {
@@ -49,9 +50,11 @@ export function Effects() {
       whenMotionAllowed(() => {
         const stopScroll = smoothScroll();
         const stopStrings = trackStrings();
+        const stopPreview = trackPreview();
         return () => {
           stopScroll();
           stopStrings();
+          stopPreview();
         };
       }),
     [],

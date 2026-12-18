@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState, type TouchEvent } from "react";
+import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { clamp } from "@/lib/math";
+import { prefersMotion } from "@/lib/motion";
 import { Lip } from "@/components/Lip";
 import { reviews } from "@/content/reviews";
 import type { Dictionary } from "@/content/types";
@@ -9,6 +11,8 @@ import styles from "./Reviews.module.css";
 
 const SWIPE = 48;
 const LONG = 190;
+const WIPE = 900;
+const SHIFT = 46;
 
 function Stars({ label }: { label: string }) {
   return (
@@ -42,9 +46,56 @@ type ReviewsProps = { locale: Locale; text: Dictionary["reviews"] };
 
 export function Reviews({ locale, text }: ReviewsProps) {
   const [shown, setShown] = useState(0);
+  const [incoming, setIncoming] = useState<number | null>(null);
   const start = useRef<[number, number] | null>(null);
-  const turn = (step: number) =>
-    setShown((index) => (index + step + reviews.length) % reviews.length);
+  const deck = useRef<HTMLDivElement>(null);
+  const busy = useRef(false);
+
+  const turn = async (step: number, origin?: { x: number; y: number }) => {
+    if (busy.current) return;
+    const next = (shown + step + reviews.length) % reviews.length;
+    const area = deck.current;
+    const figure = area?.children[next] as HTMLElement | undefined;
+    if (!area || !figure || !prefersMotion()) {
+      setShown(next);
+      return;
+    }
+    busy.current = true;
+    const box = area.getBoundingClientRect();
+    const x = origin?.x ?? (step > 0 ? box.width : 0);
+    const y = origin?.y ?? box.height * 0.6;
+    const far = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) + 10;
+    const quote = figure.querySelector("blockquote");
+    figure.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+    setIncoming(next);
+    const begin = performance.now();
+    await new Promise<void>((resolve) => {
+      const frame = (now: number) => {
+        const t = clamp((now - begin) / WIPE, 0, 1);
+        const k = 1 - (1 - t) ** 3.4;
+        figure.style.clipPath = `circle(${k * far}px at ${x}px ${y}px)`;
+        if (quote) quote.style.transform = `translateX(${(1 - k) * step * SHIFT}px)`;
+        if (t < 1) requestAnimationFrame(frame);
+        else resolve();
+      };
+      requestAnimationFrame(frame);
+    });
+    figure.style.removeProperty("clip-path");
+    quote?.style.removeProperty("transform");
+    setShown(next);
+    setIncoming(null);
+    busy.current = false;
+  };
+
+  const fromButton = (step: number, event: MouseEvent<HTMLButtonElement>) => {
+    const area = deck.current?.getBoundingClientRect();
+    const button = event.currentTarget.getBoundingClientRect();
+    if (!area) return void turn(step);
+    void turn(step, {
+      x: button.left + button.width / 2 - area.left,
+      y: button.top + button.height / 2 - area.top,
+    });
+  };
 
   const onTouchStart = (event: TouchEvent) => {
     const touch = event.touches[0];
@@ -57,7 +108,7 @@ export function Reviews({ locale, text }: ReviewsProps) {
     const dx = touch.clientX - start.current[0];
     const dy = touch.clientY - start.current[1];
     start.current = null;
-    if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) void turn(dx < 0 ? 1 : -1);
   };
 
   return (
@@ -69,6 +120,7 @@ export function Reviews({ locale, text }: ReviewsProps) {
     >
       <Lip colour="var(--lens)" />
       <div
+        ref={deck}
         className={styles.deck}
         aria-live="polite"
         onTouchStart={onTouchStart}
@@ -79,6 +131,7 @@ export function Reviews({ locale, text }: ReviewsProps) {
             key={review.id}
             className={styles.review}
             data-shown={index === shown || undefined}
+            data-incoming={index === incoming || undefined}
             aria-hidden={index !== shown}
             inert={index !== shown}
           >
@@ -97,10 +150,20 @@ export function Reviews({ locale, text }: ReviewsProps) {
         ))}
       </div>
       <div className={styles.turn}>
-        <button type="button" data-fill="" aria-label={text.previous} onClick={() => turn(-1)}>
+        <button
+          type="button"
+          data-fill=""
+          aria-label={text.previous}
+          onClick={(event) => fromButton(-1, event)}
+        >
           <Arrow back />
         </button>
-        <button type="button" data-fill="" aria-label={text.next} onClick={() => turn(1)}>
+        <button
+          type="button"
+          data-fill=""
+          aria-label={text.next}
+          onClick={(event) => fromButton(1, event)}
+        >
           <Arrow />
         </button>
       </div>

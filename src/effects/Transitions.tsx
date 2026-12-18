@@ -33,7 +33,11 @@ const tween = (duration: number, ease: string, update: (value: number) => void) 
 
 function imagesNearTop(limit: number) {
   const pending = [...document.querySelectorAll<HTMLImageElement>("main img")]
-    .filter((image) => image.getBoundingClientRect().top < document.documentElement.clientHeight && !image.complete)
+    .filter(
+      (image) =>
+        image.getBoundingClientRect().top < document.documentElement.clientHeight &&
+        !image.complete,
+    )
     .map((image) => image.decode().catch(() => {}));
   return Promise.race([Promise.all(pending), wait(limit)]);
 }

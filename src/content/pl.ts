@@ -54,6 +54,7 @@ export const pl: Dictionary = {
     inside: "Co jest w środku",
     next: "Następny projekt",
     screen: "ekran",
+    zoom: "Powiększ",
     screens: "Wybierz ekran",
     imageMissing: "Obraz się nie wczytał",
   },

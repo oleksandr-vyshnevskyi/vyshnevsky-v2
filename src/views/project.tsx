@@ -6,6 +6,7 @@ import { BookingClash } from "@/components/BookingClash";
 import { ChapterShots } from "@/components/ChapterShots";
 import { Picture } from "@/components/Picture";
 import { ProjectVideo } from "@/components/ProjectVideo";
+import { ShotFrame } from "@/components/ShotFrame";
 import { getDictionary } from "@/content";
 import { findProject, nextProject, projects } from "@/content/projects";
 import { findReview } from "@/content/reviews";
@@ -111,12 +112,14 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                 text={chapter.text[locale]}
                 tabs={chapter.tabs?.[locale]}
                 tabsLabel={text.screens}
+                zoomLabel={text.zoom}
                 crop={chapter.crop}
                 missing={text.imageMissing}
                 shots={chapter.shots.map((shot) => ({
-                  ...shot,
                   src: mediaUrl(project, shot.file),
-                  label: shot.alt[locale],
+                  alt: shot.alt[locale],
+                  width: shot.width,
+                  height: shot.height,
                 }))}
               />
             ))}
@@ -147,16 +150,21 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
           </section>
           <div className={styles.shots}>
             {content.shots.map((shot, index) => (
-              <figure key={shot.file} className={styles.shot} data-full="">
-                <Picture
-                  src={mediaUrl(project, shot.file)}
-                  alt={`${project.name}, ${text.screen} ${index + 1}`}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(max-width: 1800px) 100vw, 1800px"
-                  missing={text.imageMissing}
-                />
-              </figure>
+              <ShotFrame
+                key={shot.file}
+                images={[
+                  {
+                    src: mediaUrl(project, shot.file),
+                    alt: `${project.name}, ${text.screen} ${index + 1}`,
+                    width: shot.width,
+                    height: shot.height,
+                  },
+                ]}
+                crop="none"
+                sizes="(max-width: 1800px) 100vw, 1800px"
+                missing={text.imageMissing}
+                zoomLabel={text.zoom}
+              />
             ))}
           </div>
         </>

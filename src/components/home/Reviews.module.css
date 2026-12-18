@@ -30,6 +30,11 @@
   visibility: visible;
 }
 
+.review[data-incoming] {
+  z-index: 2;
+  visibility: visible;
+}
+
 .review blockquote {
   max-width: 25em;
   margin: 0;

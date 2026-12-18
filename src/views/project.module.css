@@ -142,23 +142,6 @@
   border-radius: 23px;
 }
 
-.shot {
-  margin: 0;
-  overflow: hidden;
-  border-radius: var(--radius-m);
-  background: #fbf8f3;
-}
-
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.shot img[hidden] {
-  display: none;
-}
-
 .shots {
   display: grid;
   gap: clamp(14px, 1.8vw, 28px);
@@ -313,11 +296,5 @@
 
   .say {
     position: static;
-  }
-
-  .shot:not([data-full]) img {
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: var(--crop, 0 0);
   }
 }

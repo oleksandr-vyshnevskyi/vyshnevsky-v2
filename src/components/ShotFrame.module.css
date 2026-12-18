@@ -1,0 +1,133 @@
+.shot {
+  position: relative;
+  margin: 0;
+}
+
+.pane {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: #fbf8f3;
+  scrollbar-width: none;
+}
+
+.pane::-webkit-scrollbar {
+  display: none;
+}
+
+.pane img,
+.pane > span {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pane img[hidden] {
+  display: none;
+}
+
+.pane[data-zoomed] {
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.pane[data-zoomed] img {
+  width: 210%;
+  max-width: none;
+}
+
+.pane[data-zoomed]:focus-visible {
+  outline-offset: 3px;
+}
+
+.zoom {
+  --fill: var(--lens);
+
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+
+.zoom::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s var(--ease-fill);
+}
+
+.zoom:focus-visible {
+  border-radius: 50%;
+}
+
+.zoom svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.45s var(--ease);
+}
+
+.zoom[aria-pressed="true"] svg {
+  transform: rotate(45deg);
+}
+
+.pane:has(> span) + .zoom {
+  display: none;
+}
+
+.shot :global(canvas[data-loupe]) {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .pane:not([data-zoomed]) {
+    cursor: zoom-in;
+  }
+
+  .zoom {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .shot:hover .zoom,
+  .zoom:focus-visible,
+  .zoom[aria-pressed="true"] {
+    opacity: 1;
+  }
+
+  .zoom:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .shot:not([data-full]) .pane:not([data-zoomed]) img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: var(--crop, 0 0);
+  }
+
+  .pane[data-zoomed] img {
+    width: 280%;
+  }
+}
