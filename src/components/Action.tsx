@@ -7,9 +7,10 @@ type ActionProps = ComponentProps<"a"> & {
   look?: "button" | "link";
 };
 
-export function Action({ href, look = "link", ...rest }: ActionProps) {
+export function Action({ href, look = "link", className, ...rest }: ActionProps) {
   const hover = look === "button" ? { "data-fill": "" } : { "data-string": "link" };
-  const props = { className: styles[look], ...hover, ...rest };
+  const classes = [styles[look], className].filter(Boolean).join(" ");
+  const props = { className: classes, ...hover, ...rest };
 
   if (href.startsWith("/")) return <Link href={href} {...props} />;
   if (href.startsWith("http")) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type TouchEvent } from "react";
+import { Lip } from "@/components/Lip";
 import { reviews } from "@/content/reviews";
 import type { Dictionary } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
@@ -66,6 +67,7 @@ export function Reviews({ locale, text }: ReviewsProps) {
       aria-label={text.title}
       data-tone="dark"
     >
+      <Lip colour="var(--lens)" />
       <div
         className={styles.deck}
         aria-live="polite"

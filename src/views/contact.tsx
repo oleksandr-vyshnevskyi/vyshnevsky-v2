@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Action } from "@/components/Action";
 import { CopyEmail } from "@/components/CopyEmail";
 import { getDictionary } from "@/content";
-import { isLocale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { pageMetadata, site } from "@/lib/site";
 import styles from "./contact.module.css";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/contact">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  return pageMetadata({ locale: lang, path: "/contact", ...getDictionary(lang).meta.contact });
-}
+export const contactMetadata = (locale: Locale): Metadata =>
+  pageMetadata({ locale, path: "/contact", ...getDictionary(locale).meta.contact });
 
-export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export function ContactView({ locale: lang }: { locale: Locale }) {
   const text = getDictionary(lang).contact;
 
   return (

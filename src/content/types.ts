@@ -14,7 +14,7 @@ export type Dictionary = {
   language: string;
   hero: { role: string; lead: string; cv: string };
   about: { statement: string; bio: string };
-  work: { title: string; all: string; open: string };
+  work: { title: string; all: string; open: string; list: string; ribbon: string };
   experience: {
     title: string;
     jobs: { company: string; role: string; years: string; text: string; stack: string }[];

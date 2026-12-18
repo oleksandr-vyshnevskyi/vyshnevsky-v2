@@ -9,26 +9,21 @@ import { getDictionary } from "@/content";
 import { findProject, nextProject, projects } from "@/content/projects";
 import { findReview } from "@/content/reviews";
 import type { Project } from "@/content/types";
-import { isLocale, localePath, type Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { mediaUrl } from "@/lib/media";
 import { pageMetadata } from "@/lib/site";
 import styles from "./project.module.css";
 
-type Props = PageProps<"/[lang]/projects/[slug]">;
+export const projectParams = () => projects.map((project) => ({ slug: project.slug }));
 
-export const dynamicParams = false;
-
-export const generateStaticParams = () => projects.map((project) => ({ slug: project.slug }));
-
-async function load(params: Props["params"]) {
-  const { lang, slug } = await params;
+function load(slug: string) {
   const project = findProject(slug);
-  if (!isLocale(lang) || !project) notFound();
-  return { locale: lang, project };
+  if (!project) notFound();
+  return project;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, project } = await load(params);
+export function projectMetadata(locale: Locale, slug: string): Metadata {
+  const project = load(slug);
   const text = getDictionary(locale);
   return pageMetadata({
     locale,
@@ -67,8 +62,8 @@ function Cover({ project, locale }: { project: Project; locale: Locale }) {
   );
 }
 
-export default async function ProjectPage({ params }: Props) {
-  const { locale, project } = await load(params);
+export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) {
+  const project = load(slug);
   const text = getDictionary(locale).project;
   const { content } = project;
   const review = project.review && findReview(project.review);

@@ -1,60 +1,42 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, type MouseEvent } from "react";
+import { usePathname } from "next/navigation";
+import type { MouseEvent } from "react";
 import { isPlainClick } from "@/lib/click";
 import { localePath, otherLocale, stripLocale, type Locale } from "@/lib/i18n";
 import { prefersMotion } from "@/lib/motion";
+import { rememberPlace } from "@/lib/place";
 
 const FADE_OUT = 160;
-const GIVE_UP = 4000;
-
-const fadePage = (out: boolean) => document.documentElement.toggleAttribute("data-switching", out);
 
 type LanguageSwitchProps = { locale: Locale; label: string; className?: string };
 
 export function LanguageSwitch({ locale, label, className }: LanguageSwitchProps) {
-  const router = useRouter();
   const next = otherLocale(locale);
   const href = localePath(next, stripLocale(usePathname()));
-  const timers = useRef<number[]>([]);
-
-  useEffect(() => {
-    const finish = () => {
-      timers.current.forEach((id) => window.clearTimeout(id));
-      timers.current = [];
-      fadePage(false);
-    };
-    finish();
-    return finish;
-  }, [locale]);
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isPlainClick(event) || !prefersMotion()) return;
+    if (!isPlainClick(event)) return;
     event.preventDefault();
-    if (timers.current.length) return;
-    fadePage(true);
-    timers.current = [
-      window.setTimeout(() => router.push(href, { scroll: false }), FADE_OUT),
-      window.setTimeout(() => {
-        timers.current = [];
-        fadePage(false);
-      }, GIVE_UP),
-    ];
+    rememberPlace(href);
+    if (!prefersMotion()) {
+      window.location.assign(href);
+      return;
+    }
+    document.documentElement.setAttribute("data-switching", "");
+    window.setTimeout(() => window.location.assign(href), FADE_OUT);
   };
 
   return (
-    <Link
+    <a
       href={href}
       hrefLang={next}
       lang={next}
-      scroll={false}
       aria-label={label}
       className={className}
       onClick={onClick}
     >
       {next.toUpperCase()}
-    </Link>
+    </a>
   );
 }

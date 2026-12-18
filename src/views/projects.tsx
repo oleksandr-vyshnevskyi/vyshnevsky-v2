@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Picture } from "@/components/Picture";
 import { getDictionary } from "@/content";
 import { projects } from "@/content/projects";
-import { isLocale, localePath } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { mediaUrl, shortStack } from "@/lib/media";
 import { pageMetadata } from "@/lib/site";
 import styles from "./projects.module.css";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/projects">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  return pageMetadata({ locale: lang, path: "/projects", ...getDictionary(lang).meta.projects });
-}
+export const projectsMetadata = (locale: Locale): Metadata =>
+  pageMetadata({ locale, path: "/projects", ...getDictionary(locale).meta.projects });
 
 const newestFirst = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
 
-export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export function ProjectsView({ locale: lang }: { locale: Locale }) {
   const text = getDictionary(lang);
 
   return (

@@ -1,4 +1,5 @@
 .path {
+  position: relative;
   padding: var(--section-l) var(--pad) clamp(150px, 26vh, 280px);
 }
 

@@ -5,9 +5,11 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { whenMotionAllowed } from "@/lib/motion";
-import { getLenis, setLenis } from "@/lib/scroll";
+import { prefersMotion, whenMotionAllowed } from "@/lib/motion";
+import { takePlace } from "@/lib/place";
+import { getLenis, scrollToY, setLenis } from "@/lib/scroll";
 import { trackFill } from "./fill";
+import { restLips, trackLips } from "./lips";
 import { trackStrings } from "./strings";
 
 function smoothScroll() {
@@ -28,6 +30,20 @@ export function Effects() {
 
   useEffect(() => trackFill(), []);
 
+  useEffect(() => {
+    const restore = () => {
+      const y = takePlace();
+      if (y !== null) scrollToY(y, { immediate: true });
+    };
+    const timer = window.setTimeout(restore, 150);
+    const reset = () => document.documentElement.removeAttribute("data-switching");
+    window.addEventListener("pageshow", reset);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", reset);
+    };
+  }, []);
+
   useEffect(
     () =>
       whenMotionAllowed(() => {
@@ -45,6 +61,13 @@ export function Effects() {
     const lenis = getLenis();
     lenis?.resize();
     lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
+
+    if (!prefersMotion()) {
+      restLips();
+      window.addEventListener("resize", restLips);
+      return () => window.removeEventListener("resize", restLips);
+    }
+    return trackLips();
   }, [pathname]);
 
   return null;

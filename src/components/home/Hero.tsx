@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Action } from "@/components/Action";
+import { HeroLens } from "./HeroLens";
 import type { Dictionary } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -16,13 +17,14 @@ export function Hero({ locale, text }: { locale: Locale; text: Dictionary["hero"
       </h1>
       <Image
         className={styles.portrait}
-        src="/portrait.webp"
+        src="/media/portrait.webp"
         alt=""
         width={900}
         height={1157}
         sizes="(max-width: 760px) 100vw, 60vw"
         preload
       />
+      <HeroLens colour="/media/portrait-colour.webp" className={styles.canvas} />
       <p className={styles.lead}>
         {text.role} <span>{text.lead}</span>
       </p>

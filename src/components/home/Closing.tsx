@@ -1,4 +1,5 @@
 import { Action } from "@/components/Action";
+import { Lip } from "@/components/Lip";
 import { Logo } from "@/components/Logo";
 import { SectionLink } from "@/components/SectionLink";
 import type { Dictionary } from "@/content/types";
@@ -13,6 +14,7 @@ export function Closing({ locale, text, cv }: ClosingProps) {
 
   return (
     <section className={styles.closing} aria-label={text.label}>
+      <Lip colour="var(--light)" />
       <div className={styles.top}>
         <div>
           <h2>
@@ -28,7 +30,7 @@ export function Closing({ locale, text, cv }: ClosingProps) {
           </div>
         </div>
         <div className={styles.mark} aria-hidden="true">
-          <Logo power={0.62} />
+          <Logo power={0.62} introFrom={92} />
         </div>
       </div>
       <div className={styles.base}>

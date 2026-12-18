@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Lip } from "@/components/Lip";
 import type { Dictionary } from "@/content/types";
 import styles from "./Experience.module.css";
 
@@ -12,6 +13,7 @@ export function Experience({ text, tools }: ExperienceProps) {
 
   return (
     <section className={styles.path}>
+      <Lip colour="var(--light)" />
       <h2>{text.title}</h2>
       <ul className={styles.jobs}>
         {text.jobs.map((job, index) => {

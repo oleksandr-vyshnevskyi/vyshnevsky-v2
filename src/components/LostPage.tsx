@@ -1,14 +1,12 @@
-"use client";
-
-import { useParams } from "next/navigation";
-import type { Dictionary, Localized } from "@/content/types";
-import { localePath } from "@/lib/i18n";
+import type { Dictionary } from "@/content/types";
+import { localePath, type Locale } from "@/lib/i18n";
 import { Action } from "./Action";
 import styles from "./LostPage.module.css";
 
-export function LostPage({ text }: { text: Localized<Dictionary["lost"]> }) {
-  const locale = useParams<{ lang: string }>().lang === "pl" ? "pl" : "en";
-  const { title, text: details, home, projects } = text[locale];
+type LostPageProps = { locale: Locale; text: Dictionary["lost"] };
+
+export function LostPage({ locale, text }: LostPageProps) {
+  const { title, text: details, home, projects } = text;
 
   return (
     <section className={styles.lost}>

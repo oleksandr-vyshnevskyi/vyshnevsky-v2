@@ -3,7 +3,7 @@
 import { useId, useState, type CSSProperties } from "react";
 import type { Shot } from "@/content/types";
 import { Picture } from "./Picture";
-import styles from "@/app/[lang]/projects/[slug]/project.module.css";
+import styles from "@/views/project.module.css";
 
 type ChapterShotsProps = {
   title: string;

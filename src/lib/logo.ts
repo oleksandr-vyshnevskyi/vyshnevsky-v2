@@ -61,6 +61,7 @@ export function animateLogo(
   svg: SVGSVGElement,
   path: SVGPathElement,
   power = 0.5,
+  introFrom?: number,
 ) {
   const x = createSpring(85, 8.5, HOME_X);
   const y = createSpring(85, 8.5, HOME_Y);
@@ -124,7 +125,26 @@ export function animateLogo(
   host.addEventListener("pointerleave", rest, options);
   host.addEventListener("pointercancel", rest, options);
 
+  let introTimer = 0;
+  let watcher: IntersectionObserver | null = null;
+  if (introFrom !== undefined) {
+    x.value = target.x = introFrom;
+    strength.value = target.strength = 1;
+    path.setAttribute("d", lensPath(x.value, y.value, power));
+    watcher = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        watcher?.disconnect();
+        introTimer = window.setTimeout(rest, 250);
+      },
+      { threshold: 0.6 },
+    );
+    watcher.observe(host);
+  }
+
   return () => {
+    watcher?.disconnect();
+    window.clearTimeout(introTimer);
     listeners.abort();
     cancelAnimationFrame(frame);
     path.setAttribute("d", LOGO_PATH);

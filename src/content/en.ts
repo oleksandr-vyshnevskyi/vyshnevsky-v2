@@ -37,7 +37,13 @@ export const en: Dictionary = {
     statement: "I build React interfaces that load fast, read clearly and work for everyone.",
     bio: "I have been building for the web commercially since 2022, with the Dreamer Studio agency and for my own clients worldwide, from corporate sites to web apps. Now I am looking for a full-time frontend role in a product team.",
   },
-  work: { title: "Projects", all: "All projects", open: "Open project" },
+  work: {
+    title: "Projects",
+    all: "All projects",
+    open: "Open project",
+    list: "View as list",
+    ribbon: "View as ribbon",
+  },
   project: {
     role: "Role",
     stack: "Stack",

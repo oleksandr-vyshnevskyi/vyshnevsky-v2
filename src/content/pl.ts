@@ -38,7 +38,13 @@ export const pl: Dictionary = {
       "Tworzę interfejsy w React, które szybko się ładują, są czytelne i działają dla każdego.",
     bio: "Komercyjnie tworzę strony od 2022 roku: z agencją Dreamer Studio i dla własnych klientów z całego świata, od stron firmowych po aplikacje webowe. Teraz szukam pracy na etacie jako frontend developer w zespole produktowym.",
   },
-  work: { title: "Projekty", all: "Wszystkie projekty", open: "Zobacz projekt" },
+  work: {
+    title: "Projekty",
+    all: "Wszystkie projekty",
+    open: "Zobacz projekt",
+    list: "Widok listy",
+    ribbon: "Widok wstęgi",
+  },
   project: {
     role: "Rola",
     stack: "Technologie",

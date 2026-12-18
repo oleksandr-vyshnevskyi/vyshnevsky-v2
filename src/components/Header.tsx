@@ -43,7 +43,12 @@ export function Header({ locale, nav, language }: HeaderProps) {
       });
       element.toggleAttribute("data-on-dark", onDark);
 
-      if (y < window.innerHeight * 0.4 || speed < -HIDE_SPEED) {
+      const held = [...document.querySelectorAll("[data-hold-header]")].some((section) => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top < 40 && bottom > window.innerHeight - 10;
+      });
+
+      if (held || y < window.innerHeight * 0.4 || speed < -HIDE_SPEED) {
         element.removeAttribute("data-hidden");
       } else if (speed > HIDE_SPEED) {
         element.setAttribute("data-hidden", "");
