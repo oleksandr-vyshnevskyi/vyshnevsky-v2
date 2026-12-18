@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Action } from "@/components/Action";
+import { ContactClose } from "@/components/ContactClose";
 import { CopyEmail } from "@/components/CopyEmail";
 import { getDictionary } from "@/content";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, site } from "@/lib/site";
 import styles from "./contact.module.css";
 
@@ -14,6 +15,7 @@ export function ContactView({ locale: lang }: { locale: Locale }) {
 
   return (
     <section className={styles.contact} data-tone="dark">
+      <ContactClose home={localePath(lang)} label={text.close} className={styles.close} />
       <div>
         <h1>{text.invite}</h1>
         {site.email && <CopyEmail email={site.email} text={text} />}

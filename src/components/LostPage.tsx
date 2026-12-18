@@ -20,7 +20,9 @@ export function LostPage({ locale, text }: LostPageProps) {
           <Action look="button" href={localePath(locale)}>
             {home}
           </Action>
-          <Action href={localePath(locale, "/projects")}>{projects}</Action>
+          <Action href={localePath(locale, "/projects")} data-transition="portal">
+            {projects}
+          </Action>
         </div>
       </div>
     </section>

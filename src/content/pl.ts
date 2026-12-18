@@ -129,6 +129,7 @@ export const pl: Dictionary = {
     copyHint: "Kliknij adres, aby go skopiować",
     copied: "Skopiowano",
     selected: "Zaznaczono, naciśnij Ctrl+C lub Cmd+C",
+    close: "Zamknij",
     mailApp: "Otwórz w programie pocztowym",
   },
   lost: {

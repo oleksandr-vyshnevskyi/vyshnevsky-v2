@@ -1,4 +1,5 @@
 .contact {
+  position: relative;
   display: grid;
   align-content: space-between;
   gap: 50px;
@@ -6,6 +7,16 @@
   padding: clamp(110px, 17vh, 160px) var(--pad) var(--pad);
   background: var(--portal);
   color: var(--pale);
+}
+
+.close {
+  --fill: var(--glow);
+
+  position: absolute;
+  top: clamp(84px, 13vh, 120px);
+  right: var(--pad);
+  background: var(--pale);
+  color: var(--deep);
 }
 
 .contact h1 {
@@ -21,4 +32,14 @@
   flex-wrap: wrap;
   gap: 4px 34px;
   font-size: var(--text-body-l);
+}
+
+@media (max-width: 760px) {
+  .contact {
+    padding-top: 170px;
+  }
+
+  .close {
+    top: 92px;
+  }
 }

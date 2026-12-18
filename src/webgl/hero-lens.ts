@@ -49,6 +49,7 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
     alpha: true,
     antialias: false,
     premultipliedAlpha: true,
+    preserveDrawingBuffer: true,
   });
   if (!gl) return null;
 

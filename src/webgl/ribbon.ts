@@ -76,6 +76,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     alpha: true,
     antialias: true,
     premultipliedAlpha: true,
+    preserveDrawingBuffer: true,
   });
   if (!gl) return null;
 

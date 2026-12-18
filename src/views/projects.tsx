@@ -22,7 +22,7 @@ export function ProjectsView({ locale: lang }: { locale: Locale }) {
       <ul className={styles.index}>
         {newestFirst.map((project) => (
           <li key={project.slug} data-string="row">
-            <Link href={localePath(lang, `/projects/${project.slug}`)}>
+            <Link href={localePath(lang, `/projects/${project.slug}`)} data-transition="portal">
               <b>{project.name}</b>
               <span>{project.kind[lang]}</span>
               <span>{shortStack(project.stack)}</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Action } from "@/components/Action";
+import { BookingClash } from "@/components/BookingClash";
 import { ChapterShots } from "@/components/ChapterShots";
 import { Picture } from "@/components/Picture";
 import { ProjectVideo } from "@/components/ProjectVideo";
@@ -98,6 +99,8 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
 
       <Cover project={project} locale={locale} />
 
+      {project.scene && <BookingClash text={project.scene[locale]} />}
+
       {content.type === "story" ? (
         <>
           <ul className={styles.chapters}>
@@ -172,6 +175,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
       <Link
         className={styles.next}
         data-tone="dark"
+        data-transition="portal"
         href={localePath(locale, `/projects/${next.slug}`)}
       >
         <span>

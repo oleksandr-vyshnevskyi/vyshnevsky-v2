@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Action } from "@/components/Action";
 import { Lip } from "@/components/Lip";
@@ -38,10 +37,10 @@ type ShowcaseProps = {
 const CAPTION_SWAP = 200;
 
 export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
-  const router = useRouter();
   const section = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const openLink = useRef<HTMLAnchorElement>(null);
   const ribbon = useRef<ReturnType<typeof createRibbon>>(null);
   const [mode, setMode] = useState<Mode>("flat");
   const [active, setActive] = useState(0);
@@ -64,7 +63,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
         canvas: canvas.current,
         items: items.map(({ image, video }) => ({ image, video })),
         onActive: setActive,
-        onOpen: (index) => router.push(items[index].href),
+        onOpen: () => openLink.current?.click(),
       });
     } catch {
       ribbon.current = null;
@@ -75,7 +74,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
       ribbon.current?.destroy();
       ribbon.current = null;
     };
-  }, [live, items, router]);
+  }, [live, items]);
 
   useEffect(() => {
     if (active === caption) return;
@@ -117,7 +116,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
           <ul className={styles.strip}>
             {items.map((item) => (
               <li key={item.slug}>
-                <Link href={item.href}>
+                <Link href={item.href} data-transition="sheet">
                   <span className={styles.frame}>
                     <Picture
                       src={item.image}
@@ -153,6 +152,8 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
                 look="button"
                 className={styles.open}
                 href={shown.href}
+                data-transition="sheet"
+                ref={openLink}
                 aria-label={`${text.open}: ${shown.name}`}
               >
                 {text.open}
@@ -163,7 +164,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
             <ul className={styles.rows}>
               {items.map((item) => (
                 <li key={item.slug} data-string="row">
-                  <Link href={item.href}>
+                  <Link href={item.href} data-transition="sheet">
                     <b>{item.name}</b>
                     <span>{item.kind}</span>
                     <span>{item.stack}</span>

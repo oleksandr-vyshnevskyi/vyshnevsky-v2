@@ -7,6 +7,7 @@ import { PersonData } from "@/components/PersonData";
 import { SkipLink } from "@/components/SkipLink";
 import { getDictionary } from "@/content";
 import { Effects } from "@/effects/Effects";
+import { Transitions } from "@/effects/Transitions";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import "@/styles/globals.css";
@@ -37,6 +38,7 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
           {children}
         </main>
         <Effects />
+        <Transitions />
         <PersonData />
       </body>
     </html>

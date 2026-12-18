@@ -23,7 +23,13 @@ export function Closing({ locale, text, cv }: ClosingProps) {
             {after}
           </h2>
           <div className={styles.row}>
-            <Action look="button" href={localePath(locale, "/contact")}>
+            <Action
+              look="button"
+              href={localePath(locale, "/contact")}
+              data-transition="portal"
+              data-glass="0"
+              data-duration="1.5"
+            >
               {text.touch}
             </Action>
             <Action href={site.cv[locale]}>{cv}</Action>

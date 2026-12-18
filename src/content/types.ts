@@ -42,6 +42,7 @@ export type Dictionary = {
     copied: string;
     selected: string;
     mailApp: string;
+    close: string;
   };
   lost: { title: string; text: string; home: string; projects: string };
 };

@@ -71,7 +71,14 @@ export function Header({ locale, nav, language }: HeaderProps) {
         <SectionLink home={home} section="about">
           {nav.about}
         </SectionLink>
-        <Action href={localePath(locale, "/contact")}>{nav.contact}</Action>
+        <Action
+          href={localePath(locale, "/contact")}
+          data-transition="portal"
+          data-glass="0"
+          data-duration="1.5"
+        >
+          {nav.contact}
+        </Action>
         <LanguageSwitch locale={locale} label={language} className={styles.language} />
       </nav>
     </header>

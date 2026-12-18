@@ -128,6 +128,7 @@ export const en: Dictionary = {
     copyHint: "Click the address to copy it",
     copied: "Copied",
     selected: "Selected, press Ctrl+C or Cmd+C",
+    close: "Close",
     mailApp: "Open in mail app",
   },
   lost: {
