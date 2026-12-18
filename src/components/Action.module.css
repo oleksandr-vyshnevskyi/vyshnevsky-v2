@@ -43,8 +43,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.72em) / 100% 1px
-    no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.72em) / 100% 1px no-repeat;
 }
 
 .link[data-plucked] {

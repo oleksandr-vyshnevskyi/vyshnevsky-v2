@@ -18,7 +18,10 @@ body {
   overflow-x: clip;
   background: var(--light);
   color: var(--ink);
-  font: 400 17px/1.5 var(--font-sans), system-ui, sans-serif;
+  font:
+    400 17px/1.5 var(--font-sans),
+    system-ui,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

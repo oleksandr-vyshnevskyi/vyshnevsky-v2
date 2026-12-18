@@ -10,8 +10,7 @@ import { prefersMotion } from "@/lib/motion";
 const FADE_OUT = 160;
 const GIVE_UP = 4000;
 
-const fadePage = (out: boolean) =>
-  document.documentElement.toggleAttribute("data-switching", out);
+const fadePage = (out: boolean) => document.documentElement.toggleAttribute("data-switching", out);
 
 type LanguageSwitchProps = { locale: Locale; label: string; className?: string };
 

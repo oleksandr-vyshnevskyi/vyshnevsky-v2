@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    localPatterns: [{ pathname: "/projects/**", search: "" }],
+  },
   async redirects() {
     return [
       { source: "/en", destination: "/", permanent: true },

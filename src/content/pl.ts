@@ -7,11 +7,17 @@ export const pl: Dictionary = {
       description:
         "Frontend Developer, pracuję z React, Next.js i TypeScript. Projekty, doświadczenie i kontakt. Otwarty na pracę na etat.",
     },
+    projects: {
+      title: "Wszystkie projekty | Oleksandr Vyshnevskyi, Frontend Developer",
+      description:
+        "Strony i aplikacje webowe Oleksandra Vyshnevskyiego: aplikacje w React i Next.js, landing produktowy 3D, strony firmowe i projekty dla agencji od 2022 roku.",
+    },
     contact: {
       title: "Kontakt | Oleksandr Vyshnevskyi, Frontend Developer",
       description:
         "Napisz do mnie: Oleksandr Vyshnevskyi, Frontend Developer. E-mail, LinkedIn, GitHub, Upwork i Fiverr.",
     },
+    project: "Oleksandr Vyshnevskyi, Frontend Developer",
     lost: "Nie ma takiej strony | Oleksandr Vyshnevskyi",
   },
   nav: {
@@ -32,7 +38,20 @@ export const pl: Dictionary = {
       "Tworzę interfejsy w React, które szybko się ładują, są czytelne i działają dla każdego.",
     bio: "Komercyjnie tworzę strony od 2022 roku: z agencją Dreamer Studio i dla własnych klientów z całego świata, od stron firmowych po aplikacje webowe. Teraz szukam pracy na etacie jako frontend developer w zespole produktowym.",
   },
-  work: { title: "Projekty" },
+  work: { title: "Projekty", all: "Wszystkie projekty" },
+  project: {
+    role: "Rola",
+    stack: "Technologie",
+    year: "Rok",
+    site: "Otwórz stronę",
+    code: "Zobacz kod",
+    inside: "Co jest w środku",
+    next: "Następny projekt",
+    screen: "ekran",
+    screens: "Wybierz ekran",
+    imageMissing: "Obraz się nie wczytał",
+  },
+  projects: { title: "Wszystkie projekty" },
   contact: {
     invite: "Szukasz frontend developera do zespołu? Napisz do mnie, chętnie porozmawiam.",
     copyLabel: "Skopiuj adres e-mail",
@@ -45,5 +64,6 @@ export const pl: Dictionary = {
     title: "Tej strony tu nie ma",
     text: "W adresie może być literówka albo strona została przeniesiona.",
     home: "Wróć na stronę główną",
+    projects: "Wszystkie projekty",
   },
 };

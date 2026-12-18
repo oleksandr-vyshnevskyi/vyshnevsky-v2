@@ -8,7 +8,7 @@ import styles from "./LostPage.module.css";
 
 export function LostPage({ text }: { text: Localized<Dictionary["lost"]> }) {
   const locale = useParams<{ lang: string }>().lang === "pl" ? "pl" : "en";
-  const { title, text: details, home } = text[locale];
+  const { title, text: details, home, projects } = text[locale];
 
   return (
     <section className={styles.lost}>
@@ -18,9 +18,12 @@ export function LostPage({ text }: { text: Localized<Dictionary["lost"]> }) {
       <div>
         <h1>{title}</h1>
         <p>{details}</p>
-        <Action look="button" href={localePath(locale)}>
-          {home}
-        </Action>
+        <div className={styles.links}>
+          <Action look="button" href={localePath(locale)}>
+            {home}
+          </Action>
+          <Action href={localePath(locale, "/projects")}>{projects}</Action>
+        </div>
       </div>
     </section>
   );

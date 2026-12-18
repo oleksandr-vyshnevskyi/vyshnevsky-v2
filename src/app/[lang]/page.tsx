@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { Action } from "@/components/Action";
 import { getDictionary } from "@/content";
-import { projects } from "@/content/projects";
-import { isLocale } from "@/lib/i18n";
+import { featuredProjects } from "@/content/projects";
+import { isLocale, localePath } from "@/lib/i18n";
+import { shortStack } from "@/lib/media";
 import { pageMetadata, site } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -47,14 +49,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section id="work" tabIndex={-1} className={styles.work} data-tone="dark">
         <h2>{text.work.title}</h2>
         <ul>
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <li key={project.slug} data-string="row">
-              <h3>{project.name}</h3>
-              <span>{project.kind[lang]}</span>
-              <span>{project.stack}</span>
+              <Link href={localePath(lang, `/projects/${project.slug}`)}>
+                <h3>{project.name}</h3>
+                <span>{project.featured?.[lang]}</span>
+                <span>{shortStack(project.stack)}</span>
+              </Link>
             </li>
           ))}
         </ul>
+        <Action className={styles.all} href={localePath(lang, "/projects")}>
+          {text.work.all}
+        </Action>
       </section>
     </>
   );

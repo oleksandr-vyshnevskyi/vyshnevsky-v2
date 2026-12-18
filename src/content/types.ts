@@ -1,14 +1,33 @@
+import type { ReviewId } from "./reviews";
+
+export type Localized<T> = { en: T; pl: T };
+
 export type Dictionary = {
   meta: {
     home: { title: string; description: string };
+    projects: { title: string; description: string };
     contact: { title: string; description: string };
+    project: string;
     lost: string;
   };
   nav: { work: string; about: string; contact: string; skip: string; label: string };
   language: string;
   hero: { role: string; lead: string; cv: string };
   about: { statement: string; bio: string };
-  work: { title: string };
+  work: { title: string; all: string };
+  project: {
+    role: string;
+    stack: string;
+    year: string;
+    site: string;
+    code: string;
+    inside: string;
+    next: string;
+    screen: string;
+    screens: string;
+    imageMissing: string;
+  };
+  projects: { title: string };
   contact: {
     invite: string;
     copyLabel: string;
@@ -17,15 +36,75 @@ export type Dictionary = {
     selected: string;
     mailApp: string;
   };
-  lost: { title: string; text: string; home: string };
+  lost: { title: string; text: string; home: string; projects: string };
 };
 
-export type Localized<T> = { en: T; pl: T };
+export type Media = { file: string; width: number; height: number };
+
+export type Shot = Media & { alt: Localized<string> };
+
+export type Chapter = {
+  title: Localized<string>;
+  text: Localized<string>;
+  shots: Shot[];
+  tabs?: Localized<string[]>;
+  crop?: string;
+};
+
+export type Story = {
+  type: "story";
+  chapters: Chapter[];
+  factsTitle: Localized<string>;
+  facts: { label: Localized<string>; text: Localized<string> }[];
+};
+
+export type Brief = {
+  type: "brief";
+  points: Localized<string>[];
+  shots: Media[];
+};
+
+export type SceneText = {
+  title: string;
+  text: string;
+  month: string;
+  book: string;
+  again: string;
+  taken: string;
+  stay: string;
+  from: string;
+  to: string;
+  overlap: string;
+  apart: string;
+  wait: string;
+  bothBooked: string;
+  won: string[];
+};
 
 export type Project = {
   slug: string;
   name: string;
   year: string;
   kind: Localized<string>;
+  summary: Localized<string>;
+  role: Localized<string>;
   stack: string;
+  tools?: string;
+  featured?: Localized<string>;
+  site?: string;
+  code?: string;
+  cover: Media;
+  video?: string;
+  review?: ReviewId;
+  note?: Localized<string>;
+  content: Story | Brief;
+  scene?: Localized<SceneText>;
+};
+
+export type Review = {
+  id: string;
+  text: string;
+  author: string;
+  role?: Localized<string>;
+  source: Localized<string>;
 };

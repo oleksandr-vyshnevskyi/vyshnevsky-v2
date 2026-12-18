@@ -12,5 +12,4 @@ export const localePath = (locale: Locale, path = "/") => {
   return path === "/" ? "/pl" : `/pl${path}`;
 };
 
-export const stripLocale = (pathname: string) =>
-  pathname.replace(/^\/(en|pl)(?=\/|$)/, "") || "/";
+export const stripLocale = (pathname: string) => pathname.replace(/^\/(en|pl)(?=\/|$)/, "") || "/";

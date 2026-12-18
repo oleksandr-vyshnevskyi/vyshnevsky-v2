@@ -1,0 +1,10 @@
+.missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 220px;
+  padding: 24px;
+  background: #d7dcd8;
+  color: var(--soft);
+  text-align: center;
+}

@@ -76,13 +76,24 @@
 
 .work li {
   position: relative;
+  border-top: 1px solid var(--line-deep);
+}
+
+.work li a {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
   align-items: baseline;
   gap: var(--gap);
   padding: clamp(13px, 2.1vh, 22px) 0;
-  border-top: 1px solid var(--line-deep);
   color: var(--mute);
+}
+
+.work li a:focus-visible {
+  outline-offset: -2px;
+}
+
+.all {
+  margin-top: 30px;
 }
 
 .work li[data-plucked] {
@@ -109,7 +120,7 @@
     justify-self: start;
   }
 
-  .work li {
+  .work li a {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }

@@ -26,6 +26,13 @@
   font-size: var(--text-body-l);
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
 @media (max-width: 760px) {
   .lost {
     grid-template-columns: minmax(0, 1fr);

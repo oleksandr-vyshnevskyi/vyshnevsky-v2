@@ -7,11 +7,17 @@ export const en: Dictionary = {
       description:
         "Frontend Developer working with React, Next.js and TypeScript. Projects, experience and contact. Open to full-time roles.",
     },
+    projects: {
+      title: "All projects | Oleksandr Vyshnevskyi, Frontend Developer",
+      description:
+        "Websites and web apps by Oleksandr Vyshnevskyi: React and Next.js apps, a 3D product landing, corporate websites and agency work since 2022.",
+    },
     contact: {
       title: "Contact | Oleksandr Vyshnevskyi, Frontend Developer",
       description:
         "Write to Oleksandr Vyshnevskyi, Frontend Developer. Email, LinkedIn, GitHub, Upwork and Fiverr.",
     },
+    project: "Oleksandr Vyshnevskyi, Frontend Developer",
     lost: "Page not found | Oleksandr Vyshnevskyi",
   },
   nav: {
@@ -31,10 +37,22 @@ export const en: Dictionary = {
     statement: "I build React interfaces that load fast, read clearly and work for everyone.",
     bio: "I have been building for the web commercially since 2022, with the Dreamer Studio agency and for my own clients worldwide, from corporate sites to web apps. Now I am looking for a full-time frontend role in a product team.",
   },
-  work: { title: "Projects" },
+  work: { title: "Projects", all: "All projects" },
+  project: {
+    role: "Role",
+    stack: "Stack",
+    year: "Year",
+    site: "Open website",
+    code: "View code",
+    inside: "What is inside",
+    next: "Next project",
+    screen: "screen",
+    screens: "Choose a screen",
+    imageMissing: "The picture did not load",
+  },
+  projects: { title: "All projects" },
   contact: {
-    invite:
-      "Looking for a frontend developer for your team? Write to me, I will be glad to talk.",
+    invite: "Looking for a frontend developer for your team? Write to me, I will be glad to talk.",
     copyLabel: "Copy email address",
     copyHint: "Click the address to copy it",
     copied: "Copied",
@@ -45,5 +63,6 @@ export const en: Dictionary = {
     title: "This page is not here",
     text: "The address may have a typo, or the page has moved.",
     home: "Back to the home page",
+    projects: "All projects",
   },
 };
