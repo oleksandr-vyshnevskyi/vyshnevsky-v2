@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const shelf: Project = {
-  slug: "shelf",
+  slug: "react-product-catalog",
   name: "Shelf",
   year: "2026",
   kind: { en: "React product catalogue", pl: "Katalog produktów w React" },

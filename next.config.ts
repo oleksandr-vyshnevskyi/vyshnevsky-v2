@@ -7,6 +7,37 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     localPatterns: [{ pathname: "/media/**", search: "" }],
   },
+  async redirects() {
+    const dropped =
+      "casehug|digital-journalism-csa|finsweet|matrix-technology|restaurant-business|swiperoulette";
+    const pages = (prefix: string, home: string) => [
+      { source: `${prefix}/index.html`, destination: home, permanent: true },
+      { source: `${prefix}/privacy`, destination: home, permanent: true },
+      { source: `${prefix}/privacy.html`, destination: home, permanent: true },
+      { source: `${prefix}/projects.html`, destination: `${prefix}/projects`, permanent: true },
+      {
+        source: `${prefix}/project-detail.html`,
+        destination: `${prefix}/projects`,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/projects/index.html`,
+        destination: `${prefix}/projects`,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/projects/:slug(${dropped})`,
+        destination: `${prefix}/projects`,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/projects/:slug/index.html`,
+        destination: `${prefix}/projects/:slug`,
+        permanent: true,
+      },
+    ];
+    return [...pages("", "/"), ...pages("/pl", "/pl")];
+  },
   async headers() {
     return [
       {

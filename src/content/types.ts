@@ -46,6 +46,7 @@ export type Dictionary = {
     close: string;
   };
   lost: { title: string; text: string; home: string; projects: string };
+  og: { open: string };
 };
 
 export type Media = { file: string; width: number; height: number };

@@ -3,7 +3,6 @@ import { Hanken_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { MotionFlag } from "@/components/MotionFlag";
-import { PersonData } from "@/components/PersonData";
 import { SkipLink } from "@/components/SkipLink";
 import { getDictionary } from "@/content";
 import { Effects } from "@/effects/Effects";
@@ -39,7 +38,6 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
         </main>
         <Effects />
         <Transitions />
-        <PersonData />
       </body>
     </html>
   );

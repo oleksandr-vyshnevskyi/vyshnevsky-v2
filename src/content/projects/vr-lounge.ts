@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const vr: Project = {
-  slug: "vr",
+  slug: "vr-lounge",
   name: "VR Lounge",
   year: "2023",
   kind: { en: "Landing page for a VR venue", pl: "Landing salonu VR" },

@@ -6,8 +6,8 @@ export const site = {
   name: "Oleksandr Vyshnevskyi",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   cv: {
-    en: "https://vyshnevsky.com/cv/cv.pdf",
-    pl: "https://vyshnevsky.com/cv/cv-pl.pdf",
+    en: "/cv/cv.pdf",
+    pl: "/cv/cv-pl.pdf",
   },
   profiles: {
     linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/oleksandr-vyshnevskyi-dev/" },

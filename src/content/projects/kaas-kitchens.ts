@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const kaas: Project = {
-  slug: "kaas",
+  slug: "kaas-kitchens",
   name: "KAAS Kitchens",
   year: "2025",
   kind: { en: "Website for a kitchen maker", pl: "Strona producenta kuchni" },

@@ -133,6 +133,7 @@ export const pl: Dictionary = {
     close: "Zamknij",
     mailApp: "Otwórz w programie pocztowym",
   },
+  og: { open: "Otwarty na pracę na etat jako frontend developer" },
   lost: {
     title: "Tej strony tu nie ma",
     text: "W adresie może być literówka albo strona została przeniesiona.",

@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const karma: Project = {
-  slug: "karma",
+  slug: "karma-hair-transplant",
   name: "Karma Hair",
   year: "2023",
   kind: { en: "Landing page for a clinic", pl: "Landing kliniki" },

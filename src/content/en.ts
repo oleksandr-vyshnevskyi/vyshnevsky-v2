@@ -132,6 +132,7 @@ export const en: Dictionary = {
     close: "Close",
     mailApp: "Open in mail app",
   },
+  og: { open: "Open to full-time frontend roles" },
   lost: {
     title: "This page is not here",
     text: "The address may have a typo, or the page has moved.",

@@ -4,6 +4,7 @@ import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
 import { Statement } from "@/components/home/Statement";
 import { Lip } from "@/components/Lip";
+import { PersonData } from "@/components/PersonData";
 import { Reviews } from "@/components/home/Reviews";
 import { Work } from "@/components/home/Work";
 import { getDictionary } from "@/content";
@@ -19,6 +20,7 @@ export function HomeView({ locale: lang }: { locale: Locale }) {
 
   return (
     <>
+      <PersonData />
       <Hero locale={lang} text={text.hero} />
       <section id="about" tabIndex={-1} className={styles.about}>
         <Lip colour="var(--light)" rise />

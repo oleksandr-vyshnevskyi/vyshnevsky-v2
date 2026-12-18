@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const nations: Project = {
-  slug: "nations",
+  slug: "nations-on-fire",
   name: "Nations On Fire",
   year: "2023",
   kind: { en: "Foundation website", pl: "Strona fundacji" },

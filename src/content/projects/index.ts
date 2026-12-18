@@ -3,17 +3,17 @@ import { domek } from "./domek";
 import { taskflow } from "./taskflow";
 import { adAerospace } from "./ad-aerospace";
 import { strata } from "./strata";
-import { halny } from "./halny";
-import { shelf } from "./shelf";
+import { halny } from "./halny-barbering";
+import { shelf } from "./react-product-catalog";
 import { qbl } from "./qbl";
-import { htp } from "./htp";
-import { kaas } from "./kaas";
-import { levantine } from "./levantine";
-import { nations } from "./nations";
-import { dream } from "./dream";
-import { ski } from "./ski";
-import { vr } from "./vr";
-import { karma } from "./karma";
+import { htp } from "./htp-group";
+import { kaas } from "./kaas-kitchens";
+import { levantine } from "./levantine-collective";
+import { nations } from "./nations-on-fire";
+import { dream } from "./dream-apart";
+import { ski } from "./skicarv";
+import { vr } from "./vr-lounge";
+import { karma } from "./karma-hair-transplant";
 
 export const projects: Project[] = [
   domek,

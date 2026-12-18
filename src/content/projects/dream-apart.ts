@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const dream: Project = {
-  slug: "dream",
+  slug: "dream-apart",
   name: "Dream Apart",
   year: "2023",
   kind: { en: "Apartment booking interface", pl: "Interfejs rezerwacji apartamentów" },

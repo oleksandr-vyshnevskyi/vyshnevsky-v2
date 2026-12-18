@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const htp: Project = {
-  slug: "htp",
+  slug: "htp-group",
   name: "HTP Group",
   year: "2025",
   kind: { en: "Corporate website", pl: "Strona firmowa" },

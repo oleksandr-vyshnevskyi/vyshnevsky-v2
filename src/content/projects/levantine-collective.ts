@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 export const levantine: Project = {
-  slug: "levantine",
+  slug: "levantine-collective",
   name: "Levantine Collective",
   year: "2025",
   kind: { en: "Page for a cultural collective", pl: "Strona kolektywu kulturalnego" },

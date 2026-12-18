@@ -84,7 +84,11 @@ export function fullScreenTriangle(gl: WebGL2RenderingContext) {
 }
 
 export function releaseContext(gl: WebGL2RenderingContext) {
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  const canvas = gl.canvas;
+  window.setTimeout(() => {
+    if (canvas instanceof HTMLCanvasElement && canvas.isConnected) return;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }, 0);
 }
 
 export const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 2);

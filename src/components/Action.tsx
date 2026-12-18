@@ -12,6 +12,7 @@ export function Action({ href, look = "link", className, ...rest }: ActionProps)
   const classes = [styles[look], className].filter(Boolean).join(" ");
   const props = { className: classes, ...hover, ...rest };
 
+  if (href.endsWith(".pdf")) return <a href={href} target="_blank" {...props} />;
   if (href.startsWith("/")) return <Link href={href} {...props} />;
   if (href.startsWith("http")) {
     return <a href={href} target="_blank" rel="noopener" {...props} />;

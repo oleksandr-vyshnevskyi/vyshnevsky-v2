@@ -5,6 +5,7 @@ import { Action } from "@/components/Action";
 import { BookingClash } from "@/components/BookingClash";
 import { ChapterShots } from "@/components/ChapterShots";
 import { Picture } from "@/components/Picture";
+import { ProjectData } from "@/components/ProjectData";
 import { ProjectVideo } from "@/components/ProjectVideo";
 import { ShotFrame } from "@/components/ShotFrame";
 import { getDictionary } from "@/content";
@@ -73,6 +74,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
 
   return (
     <article className={styles.page}>
+      <ProjectData project={project} locale={locale} />
       <h1>{project.name}</h1>
 
       <div className={styles.intro}>
