@@ -11,7 +11,6 @@ export const LOGO_PATH =
 const RADIUS = 32;
 const HOME_X = 32;
 const HOME_Y = 32;
-const POWER = 0.5;
 
 const LETTER_V: Point[] = [
   [23, 2.6],
@@ -57,7 +56,12 @@ function lensPath(cx: number, cy: number, power: number) {
   return `M${left} ${cy.toFixed(2)}a32 32 0 1 0 64 0a32 32 0 1 0 -64 0ZM${letter.join("L")}Z`;
 }
 
-export function animateLogo(host: HTMLElement, svg: SVGSVGElement, path: SVGPathElement) {
+export function animateLogo(
+  host: HTMLElement,
+  svg: SVGSVGElement,
+  path: SVGPathElement,
+  power = 0.5,
+) {
   const x = createSpring(85, 8.5, HOME_X);
   const y = createSpring(85, 8.5, HOME_Y);
   const strength = createSpring(110, 19);
@@ -83,7 +87,7 @@ export function animateLogo(host: HTMLElement, svg: SVGSVGElement, path: SVGPath
       if (!target.strength) path.setAttribute("d", LOGO_PATH);
       return;
     }
-    path.setAttribute("d", lensPath(x.value, y.value, POWER * clamp(strength.value, 0, 1)));
+    path.setAttribute("d", lensPath(x.value, y.value, power * clamp(strength.value, 0, 1)));
     frame = requestAnimationFrame(tick);
   };
 

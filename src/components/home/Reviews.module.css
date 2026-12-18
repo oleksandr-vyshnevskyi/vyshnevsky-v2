@@ -1,0 +1,148 @@
+.reviews {
+  position: relative;
+  background: var(--lens);
+  color: var(--cream);
+}
+
+.deck {
+  display: grid;
+  overflow: clip;
+}
+
+.review {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(36px, 7vh, 80px);
+  margin: 0;
+  padding: clamp(110px, 19vh, 190px) var(--pad) clamp(150px, 25vh, 250px);
+  background: var(--lens);
+  visibility: hidden;
+}
+
+.review:nth-child(even) {
+  background: var(--lens-deep);
+}
+
+.review[data-shown] {
+  z-index: 1;
+  visibility: visible;
+}
+
+.review blockquote {
+  max-width: 25em;
+  margin: 0;
+  font-size: clamp(25px, 3.35vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+
+.review blockquote[data-long] {
+  max-width: 30em;
+  font-size: clamp(23px, 2.75vw, 47px);
+}
+
+.review figcaption {
+  display: grid;
+  align-content: end;
+  gap: 3px;
+  max-width: calc(100% - 190px);
+  min-height: 5.2em;
+}
+
+.review figcaption b {
+  font-size: clamp(19px, 1.5vw, 23px);
+  font-weight: 500;
+}
+
+.review figcaption span {
+  color: #cbe0d3;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-right: 9px;
+  vertical-align: -2px;
+}
+
+.stars svg {
+  width: 16px;
+  height: 16px;
+}
+
+.turn {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: clamp(150px, 25vh, 250px);
+  display: flex;
+  gap: 10px;
+}
+
+.turn button {
+  --fill: var(--cream);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  transition: color 0.3s;
+}
+
+.turn button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s var(--ease-fill);
+}
+
+.turn button:focus-visible {
+  border-radius: 50%;
+}
+
+.turn button:active {
+  transform: scale(0.94);
+}
+
+.turn svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .turn button:hover {
+    color: var(--lens);
+  }
+
+  .turn button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .review figcaption {
+    max-width: none;
+    padding-bottom: 78px;
+  }
+
+  .turn {
+    left: var(--pad);
+    right: auto;
+  }
+}

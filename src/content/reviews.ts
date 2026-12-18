@@ -16,6 +16,7 @@ export const reviews = [
     text: "Everything went very well and smoothly. There is nothing to improve. Well done! I would recommend this guy to anyone.",
     author: "MATSIM Sp. z o.o.",
     source: { en: "Upwork", pl: "Upwork" },
+    stars: 5,
   },
   {
     id: "igor",
@@ -29,30 +30,35 @@ export const reviews = [
     text: "Fantastic experience — the work was done with great attention to detail and exceeded my expectations. Highly recommend for anyone looking for top-quality results.",
     author: "Andrei R.",
     source: { en: "Fiverr", pl: "Fiverr" },
+    stars: 5,
   },
   {
     id: "daria",
     text: "Excellent solution for the form validation task — clean, reusable code covering name, email, and international phone validation. Communication was professional, delivery on time, and the result exceeded expectations.",
     author: "Daria K.",
     source: { en: "Upwork", pl: "Upwork" },
+    stars: 5,
   },
   {
     id: "ivan",
     text: "Oleksandr is very nice to work with. Everything was done very quickly and the quality was very good.",
     author: "Ivan D.",
     source: { en: "Fiverr", pl: "Fiverr" },
+    stars: 5,
   },
   {
     id: "selw",
     text: "Excellent work and good communication, professional approach to project. Looking forward to working on future projects!",
     author: "Selw P.",
     source: { en: "Fiverr", pl: "Fiverr" },
+    stars: 5,
   },
   {
     id: "skip",
     text: "Great work and very professional! Highly recommend!",
     author: "Skip P.",
     source: { en: "Fiverr", pl: "Fiverr" },
+    stars: 5,
   },
 ] as const satisfies readonly Review[];
 

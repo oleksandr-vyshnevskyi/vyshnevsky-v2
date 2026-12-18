@@ -1,0 +1,134 @@
+.hero {
+  --photo: min(110cqh, 70cqw);
+  --size: calc((100cqw - var(--pad) * 2 - var(--photo) * 0.3228) / 10.24);
+
+  position: relative;
+  height: max(560px, 100svh);
+  overflow: clip;
+  container-type: size;
+  background: radial-gradient(70% 75% at 50% 38%, #f4f5f3, #e3e6e3 78%, var(--light));
+}
+
+.name span {
+  position: absolute;
+  top: calc(100cqh - var(--photo) * 0.5);
+  font-size: var(--size);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.name span:first-child {
+  left: calc(var(--pad) + var(--size) * 2.26);
+}
+
+.name span:last-child {
+  left: calc(100cqw - var(--pad) - var(--size) * 2.5);
+}
+
+.portrait {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  height: var(--photo);
+  transform: translateX(calc(-50% - var(--size) * 0.2));
+}
+
+.lead,
+.actions {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--pad);
+}
+
+.lead {
+  left: var(--pad);
+  width: min(21vw, 300px);
+  font-size: clamp(18px, 1.45vw, 23px);
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+}
+
+.lead span {
+  color: var(--soft);
+}
+
+.actions {
+  right: var(--pad);
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .lead {
+    width: 24vw;
+    font-size: var(--text-small);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    --photo: min(98cqh, 225cqw);
+    --size: min(17.8cqw, 10.5cqh);
+    --base: calc(100cqh - var(--photo) * 0.685);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    height: 210px;
+    background: linear-gradient(#04040500, #040405 45%);
+  }
+
+  .name span {
+    left: 50%;
+  }
+
+  .name span:first-child {
+    top: calc(var(--base) - var(--size) * 1.221);
+    left: 50%;
+  }
+
+  .name span:last-child {
+    top: calc(var(--base) - var(--size) * 0.361);
+    left: 50%;
+  }
+
+  .portrait {
+    transform: translateX(-50%);
+  }
+
+  .lead {
+    right: var(--pad);
+    bottom: 94px;
+    width: auto;
+    max-width: 21em;
+    color: #fff;
+    font-size: 17px;
+  }
+
+  .lead span {
+    color: #ffffffc9;
+  }
+
+  .actions {
+    left: var(--pad);
+    right: auto;
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #fff;
+  }
+
+  .actions > :first-child {
+    background: #fff;
+    color: var(--ink);
+  }
+}

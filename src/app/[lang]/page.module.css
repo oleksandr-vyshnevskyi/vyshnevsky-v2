@@ -1,56 +1,12 @@
-.hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 60px;
-  min-height: max(560px, 100svh);
-  padding: clamp(110px, 20vh, 190px) var(--pad) var(--pad);
-}
-
-.hero h1 {
-  font-size: clamp(50px, 13.4vw, 250px);
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-}
-
-.hero h1 span {
-  display: block;
-}
-
-.intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 34px;
-}
-
-.intro p {
-  max-width: 17em;
-  font-size: var(--text-lead);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-
-.intro p span {
-  color: var(--soft);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 26px;
-}
-
 .about {
   display: grid;
   gap: clamp(36px, 6vh, 64px);
-  padding: var(--section-l) var(--pad);
+  padding: clamp(110px, 21vh, 230px) var(--pad) clamp(150px, 28vh, 300px);
 }
 
 .about h2 {
   max-width: 15ch;
-  font-size: var(--text-h2);
+  font-size: clamp(36px, 6.1vw, 104px);
   line-height: 1.02;
   text-wrap: wrap;
 }
@@ -63,65 +19,8 @@
   line-height: 1.45;
 }
 
-.work {
-  padding: var(--section-l) var(--pad);
-  background: var(--deep);
-  color: var(--pale);
-}
-
-.work h2 {
-  margin-bottom: clamp(34px, 6vh, 70px);
-  font-size: var(--text-h2);
-}
-
-.work li {
-  position: relative;
-  border-top: 1px solid var(--line-deep);
-}
-
-.work li a {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
-  align-items: baseline;
-  gap: var(--gap);
-  padding: clamp(13px, 2.1vh, 22px) 0;
-  color: var(--mute);
-}
-
-.work li a:focus-visible {
-  outline-offset: -2px;
-}
-
-.all {
-  margin-top: 30px;
-}
-
-.work li[data-plucked] {
-  border-top-color: transparent;
-}
-
-.work li:last-child {
-  border-bottom: 1px solid var(--line-deep);
-}
-
-.work h3 {
-  color: var(--pale);
-  font-size: var(--text-row);
-  line-height: 1.1;
-}
-
 @media (max-width: 760px) {
-  .intro {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .about p {
     justify-self: start;
-  }
-
-  .work li a {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
   }
 }

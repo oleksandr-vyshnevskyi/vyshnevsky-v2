@@ -14,7 +14,14 @@ export type Dictionary = {
   language: string;
   hero: { role: string; lead: string; cv: string };
   about: { statement: string; bio: string };
-  work: { title: string; all: string };
+  work: { title: string; all: string; open: string };
+  experience: {
+    title: string;
+    jobs: { company: string; role: string; years: string; text: string; stack: string }[];
+  };
+  tools: { title: string; kit: { label: string; value: string }[] };
+  reviews: { title: string; previous: string; next: string; stars: string };
+  closing: { label: string; title: [string, string, string]; touch: string; up: string };
   project: {
     role: string;
     stack: string;
@@ -107,4 +114,5 @@ export type Review = {
   author: string;
   role?: Localized<string>;
   source: Localized<string>;
+  stars?: number;
 };

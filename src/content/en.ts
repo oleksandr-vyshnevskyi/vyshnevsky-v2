@@ -37,7 +37,7 @@ export const en: Dictionary = {
     statement: "I build React interfaces that load fast, read clearly and work for everyone.",
     bio: "I have been building for the web commercially since 2022, with the Dreamer Studio agency and for my own clients worldwide, from corporate sites to web apps. Now I am looking for a full-time frontend role in a product team.",
   },
-  work: { title: "Projects", all: "All projects" },
+  work: { title: "Projects", all: "All projects", open: "Open project" },
   project: {
     role: "Role",
     stack: "Stack",
@@ -49,6 +49,71 @@ export const en: Dictionary = {
     screen: "screen",
     screens: "Choose a screen",
     imageMissing: "The picture did not load",
+  },
+  experience: {
+    title: "Experience",
+    jobs: [
+      {
+        company: "Freelance",
+        role: "Frontend Developer, Fiverr and Upwork",
+        years: "2022 to now",
+        text: "Websites and web apps for clients around the world, from the first sketch to launch. One of them is the full redesign of AD Aerospace: a custom WordPress theme in four languages, including right-to-left Arabic.",
+        stack: "React, TypeScript, WordPress, PHP, GSAP, Three.js, Figma",
+      },
+      {
+        company: "Dreamer Studio",
+        role: "Frontend Developer, agency",
+        years: "2022 to 2023",
+        text: "Multi-page corporate websites built from the studio’s designs. I built the whole front end of QBL Systems, plus sites for Nations On Fire, SkiCarv and Dream Apart.",
+        stack: "HTML, SCSS, JavaScript, GSAP, Figma, Adobe XD",
+      },
+      {
+        company: "IT Spark",
+        role: "Frontend intern",
+        years: "2025",
+        text: "Front-end tasks from the team backlog: new page sections, layout fixes and interactive elements. I worked in an existing codebase and kept changes consistent with its design and conventions.",
+        stack: "SCSS, Bootstrap, jQuery, Git",
+      },
+      {
+        company: "CETUSPRO",
+        role: "Frontend intern",
+        years: "2024",
+        text: "Responsive pages and UI components built from design mockups. I fixed interface bugs and kept layouts consistent across screen sizes within the team’s workflow.",
+        stack: "HTML, CSS, JavaScript, Git",
+      },
+      {
+        company: "WSIiZ (UITM) Rzeszów",
+        role: "Computer Science, Data Engineering",
+        years: "2023 to now",
+        text: "Full-time engineering degree. It gives me the fundamentals behind front-end work: algorithms, data structures, databases and working with data.",
+        stack: "C#, Python, SQL",
+      },
+    ],
+  },
+  tools: {
+    title: "What I work with",
+    kit: [
+      {
+        label: "Interface",
+        value: "React, Next.js, TypeScript, TanStack Query, React Hook Form, Zod",
+      },
+      { label: "Motion and 3D", value: "GSAP, Three.js, Lenis" },
+      { label: "Styling", value: "Tailwind CSS, SCSS, responsive layouts, accessibility" },
+      { label: "Server", value: "NestJS, Prisma, PostgreSQL, Better Auth, WordPress, PHP" },
+      { label: "Quality", value: "Vitest, Playwright, GitHub Actions, Git, Figma" },
+    ],
+  },
+  reviews: {
+    title: "Client reviews",
+    previous: "Previous review",
+    next: "Next review",
+    stars: "5 out of 5 stars",
+  },
+  closing: {
+    label: "Get in touch",
+    title: ["Open to ", "full-time", " roles"],
+    touch: "Get in touch",
+    up: "Back to top",
   },
   projects: { title: "All projects" },
   contact: {

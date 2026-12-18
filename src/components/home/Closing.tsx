@@ -1,0 +1,42 @@
+import { Action } from "@/components/Action";
+import { Logo } from "@/components/Logo";
+import { SectionLink } from "@/components/SectionLink";
+import type { Dictionary } from "@/content/types";
+import { localePath, type Locale } from "@/lib/i18n";
+import { site } from "@/lib/site";
+import styles from "./Closing.module.css";
+
+type ClosingProps = { locale: Locale; text: Dictionary["closing"]; cv: string };
+
+export function Closing({ locale, text, cv }: ClosingProps) {
+  const [before, accent, after] = text.title;
+
+  return (
+    <section className={styles.closing} aria-label={text.label}>
+      <div className={styles.top}>
+        <div>
+          <h2>
+            {before}
+            <span>{accent}</span>
+            {after}
+          </h2>
+          <div className={styles.row}>
+            <Action look="button" href={localePath(locale, "/contact")}>
+              {text.touch}
+            </Action>
+            <Action href={site.cv[locale]}>{cv}</Action>
+          </div>
+        </div>
+        <div className={styles.mark} aria-hidden="true">
+          <Logo power={0.62} />
+        </div>
+      </div>
+      <div className={styles.base}>
+        <span>{site.name}</span>
+        <SectionLink home={localePath(locale)} section="main">
+          {text.up}
+        </SectionLink>
+      </div>
+    </section>
+  );
+}

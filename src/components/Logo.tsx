@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { animateLogo, LOGO_HEIGHT, LOGO_PATH, LOGO_WIDTH } from "@/lib/logo";
 import { whenMotionAllowed } from "@/lib/motion";
 
-export function Logo() {
+export function Logo({ power = 0.5 }: { power?: number }) {
   const svg = useRef<SVGSVGElement>(null);
   const path = useRef<SVGPathElement>(null);
 
@@ -13,8 +13,8 @@ export function Logo() {
     const shape = path.current;
     const host = image?.parentElement;
     if (!image || !shape || !host) return;
-    return whenMotionAllowed(() => animateLogo(host, image, shape));
-  }, []);
+    return whenMotionAllowed(() => animateLogo(host, image, shape, power));
+  }, [power]);
 
   return (
     <svg ref={svg} viewBox={`0 0 ${LOGO_WIDTH} ${LOGO_HEIGHT}`} aria-hidden="true">

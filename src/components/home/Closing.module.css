@@ -1,0 +1,71 @@
+.closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 80px;
+  min-height: 88svh;
+  padding: clamp(120px, 24vh, 260px) var(--pad) var(--pad);
+}
+
+.closing h2 {
+  max-width: 9.5ch;
+  font-size: var(--text-h1);
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.closing h2 span {
+  white-space: nowrap;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 120px);
+}
+
+.mark {
+  justify-self: end;
+  width: min(100%, 640px);
+  padding: clamp(10px, 2vw, 36px) 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 34px;
+  margin-top: clamp(30px, 5vh, 56px);
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 28px;
+  color: var(--soft);
+}
+
+@media (max-width: 760px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .mark {
+    justify-self: start;
+    width: min(74%, 340px);
+  }
+}

@@ -38,7 +38,7 @@ export const pl: Dictionary = {
       "Tworzę interfejsy w React, które szybko się ładują, są czytelne i działają dla każdego.",
     bio: "Komercyjnie tworzę strony od 2022 roku: z agencją Dreamer Studio i dla własnych klientów z całego świata, od stron firmowych po aplikacje webowe. Teraz szukam pracy na etacie jako frontend developer w zespole produktowym.",
   },
-  work: { title: "Projekty", all: "Wszystkie projekty" },
+  work: { title: "Projekty", all: "Wszystkie projekty", open: "Zobacz projekt" },
   project: {
     role: "Rola",
     stack: "Technologie",
@@ -50,6 +50,71 @@ export const pl: Dictionary = {
     screen: "ekran",
     screens: "Wybierz ekran",
     imageMissing: "Obraz się nie wczytał",
+  },
+  experience: {
+    title: "Doświadczenie",
+    jobs: [
+      {
+        company: "Freelance",
+        role: "Frontend Developer, Fiverr i Upwork",
+        years: "2022 do teraz",
+        text: "Strony i aplikacje webowe dla klientów z całego świata, od pierwszego szkicu po wdrożenie. Jeden z projektów to pełny redesign AD Aerospace: własny motyw WordPress w czterech językach, w tym arabskim z układem od prawej do lewej.",
+        stack: "React, TypeScript, WordPress, PHP, GSAP, Three.js, Figma",
+      },
+      {
+        company: "Dreamer Studio",
+        role: "Frontend Developer, agencja",
+        years: "2022 do 2023",
+        text: "Wielostronicowe strony firmowe na podstawie projektów studia. Zbudowałem cały frontend QBL Systems oraz strony dla Nations On Fire, SkiCarv i Dream Apart.",
+        stack: "HTML, SCSS, JavaScript, GSAP, Figma, Adobe XD",
+      },
+      {
+        company: "IT Spark",
+        role: "Stażysta frontend",
+        years: "2025",
+        text: "Zadania frontendowe z backlogu zespołu: nowe sekcje stron, poprawki układu i elementy interaktywne. Pracowałem w istniejącym kodzie, trzymając się jego designu i konwencji.",
+        stack: "SCSS, Bootstrap, jQuery, Git",
+      },
+      {
+        company: "CETUSPRO",
+        role: "Stażysta frontend",
+        years: "2024",
+        text: "Responsywne strony i komponenty UI na podstawie makiet. Poprawiałem błędy w interfejsie i dbałem o spójny układ na różnych ekranach, zgodnie z procesem zespołu.",
+        stack: "HTML, CSS, JavaScript, Git",
+      },
+      {
+        company: "WSIiZ (UITM) Rzeszów",
+        role: "Informatyka, inżynieria danych",
+        years: "2023 do teraz",
+        text: "Stacjonarne studia inżynierskie. Dają mi podstawy, na których opiera się praca frontendowa: algorytmy, struktury danych, bazy danych i pracę z danymi.",
+        stack: "C#, Python, SQL",
+      },
+    ],
+  },
+  tools: {
+    title: "Z czym pracuję",
+    kit: [
+      {
+        label: "Interfejs",
+        value: "React, Next.js, TypeScript, TanStack Query, React Hook Form, Zod",
+      },
+      { label: "Animacja i 3D", value: "GSAP, Three.js, Lenis" },
+      { label: "Style", value: "Tailwind CSS, SCSS, responsywne układy, dostępność" },
+      { label: "Serwer", value: "NestJS, Prisma, PostgreSQL, Better Auth, WordPress, PHP" },
+      { label: "Jakość", value: "Vitest, Playwright, GitHub Actions, Git, Figma" },
+    ],
+  },
+  reviews: {
+    title: "Opinie klientów",
+    previous: "Poprzednia opinia",
+    next: "Następna opinia",
+    stars: "5 na 5 gwiazdek",
+  },
+  closing: {
+    label: "Kontakt",
+    title: ["Otwarty na pracę ", "na etat", ""],
+    touch: "Napisz do mnie",
+    up: "Do góry",
   },
   projects: { title: "Wszystkie projekty" },
   contact: {
