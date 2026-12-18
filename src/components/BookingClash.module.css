@@ -157,12 +157,12 @@
   z-index: -1;
   left: var(--x, 50%);
   top: var(--y, 50%);
-  width: 260%;
+  width: var(--d, 260%);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--fill);
   transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.6s var(--ease-fill);
+  transition: var(--fill-out);
 }
 
 .book:disabled {
@@ -177,6 +177,7 @@
 @media (hover: hover) {
   .book:hover:not(:disabled)::before {
     transform: translate(-50%, -50%) scale(1);
+    transition: var(--fill-in);
   }
 }
 

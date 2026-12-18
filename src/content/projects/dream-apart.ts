@@ -12,7 +12,7 @@ export const dream: Project = {
   role: { en: "Frontend for Dreamer Studio", pl: "Frontend dla Dreamer Studio" },
   stack: "HTML, CSS, JavaScript",
   site: "https://oleksandr-vyshnevskyi.github.io/DreamApart/",
-  cover: { file: "cover.webp", width: 1440, height: 810 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   content: {
     type: "brief",
     points: [
@@ -24,8 +24,8 @@ export const dream: Project = {
       { en: "Apartment page with a gallery", pl: "Strona apartamentu z galerią" },
     ],
     shots: [
-      { file: "screen-1.webp", width: 1440, height: 810 },
-      { file: "screen-2.webp", width: 1440, height: 810 },
+      { file: "screen-1.webp", width: 2880, height: 1620 },
+      { file: "screen-2.webp", width: 2880, height: 1620 },
     ],
   },
 };

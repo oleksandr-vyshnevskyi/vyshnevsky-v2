@@ -12,7 +12,7 @@ export const karma: Project = {
   role: { en: "Design and frontend", pl: "Projekt i frontend" },
   stack: "HTML, CSS, JavaScript",
   site: "https://oleksandr-vyshnevskyi.github.io/karma-hair.github.io/",
-  cover: { file: "cover.webp", width: 1440, height: 810 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   content: {
     type: "brief",
     points: [
@@ -24,8 +24,8 @@ export const karma: Project = {
       { en: "Request for a free consultation", pl: "Prośba o bezpłatną konsultację" },
     ],
     shots: [
-      { file: "screen-1.webp", width: 1440, height: 810 },
-      { file: "screen-2.webp", width: 1440, height: 810 },
+      { file: "screen-1.webp", width: 2880, height: 1620 },
+      { file: "screen-2.webp", width: 2880, height: 1620 },
     ],
   },
 };

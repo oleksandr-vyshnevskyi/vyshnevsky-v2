@@ -12,7 +12,7 @@
   background: var(--ink);
   color: #fff;
   font-weight: 500;
-  transition: transform 0.2s;
+  transition: transform 0.35s var(--ease-fill);
 }
 
 .button::before {
@@ -21,12 +21,12 @@
   z-index: -1;
   left: var(--x, 50%);
   top: var(--y, 50%);
-  width: 260%;
+  width: var(--d, 260%);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--fill);
   transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.6s var(--ease-fill);
+  transition: var(--fill-out);
 }
 
 .button:focus-visible {
@@ -36,6 +36,7 @@
 
 .button:active {
   transform: scale(0.97);
+  transition-duration: 0.12s;
 }
 
 .link {
@@ -61,5 +62,6 @@
 @media (hover: hover) {
   .button:hover::before {
     transform: translate(-50%, -50%) scale(1);
+    transition: var(--fill-in);
   }
 }

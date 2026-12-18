@@ -16,8 +16,7 @@ export const adAerospace: Project = {
     pl: "Pełny redesign i wdrożenie w WordPressie w czterech językach, w tym arabskim pisanym od prawej do lewej.",
   },
   site: "https://ad-aero.com/",
-  cover: { file: "cover.webp", width: 1232, height: 692 },
-  video: "cover.mp4",
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   review: "mark",
   content: {
     type: "story",
@@ -31,8 +30,8 @@ export const adAerospace: Project = {
         shots: [
           {
             file: "ad-map.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Map of an aircraft with clickable points",
               pl: "Mapa samolotu z klikalnymi punktami",
@@ -50,14 +49,14 @@ export const adAerospace: Project = {
         shots: [
           {
             file: "ad-list.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "List of aerospace cameras", pl: "Lista kamer lotniczych" },
           },
           {
             file: "ad-item.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Page of a single camera with its specification",
               pl: "Strona pojedynczej kamery z parametrami",
@@ -76,14 +75,14 @@ export const adAerospace: Project = {
         shots: [
           {
             file: "ad-en.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "About page in English", pl: "Strona O nas po angielsku" },
           },
           {
             file: "ad-ar.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "The same page in Arabic, mirrored",
               pl: "Ta sama strona po arabsku, w odbiciu",
@@ -102,8 +101,8 @@ export const adAerospace: Project = {
         shots: [
           {
             file: "ad-3d.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Viewer of the 3D camera model while it loads",
               pl: "Podgląd modelu 3D kamery w trakcie ładowania",

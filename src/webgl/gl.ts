@@ -82,8 +82,10 @@ export function uploadImage(
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
 }
 
+export const imageAccept = "image/avif,image/webp,image/*;q=0.8";
+
 export async function loadBitmap(url: string, options?: ImageBitmapOptions) {
-  const response = await fetch(url);
+  const response = await fetch(url, { headers: { Accept: imageAccept } });
   if (!response.ok) throw new Error(`Could not load ${url}`);
   return createImageBitmap(await response.blob(), options);
 }

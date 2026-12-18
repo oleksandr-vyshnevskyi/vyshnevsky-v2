@@ -4,7 +4,7 @@ import { Picture } from "@/components/Picture";
 import { getDictionary } from "@/content";
 import { projects } from "@/content/projects";
 import { localePath, type Locale } from "@/lib/i18n";
-import { mediaUrl, shortStack } from "@/lib/media";
+import { mediaUrl, shortStack, sizedUrl } from "@/lib/media";
 import { pageMetadata } from "@/lib/site";
 import styles from "./projects.module.css";
 
@@ -24,7 +24,7 @@ export function ProjectsView({ locale: lang }: { locale: Locale }) {
           <li
             key={project.slug}
             data-string="row"
-            data-preview={mediaUrl(project, project.cover.file)}
+            data-preview={sizedUrl(mediaUrl(project, project.cover.file), 1080)}
           >
             <Link href={localePath(lang, `/projects/${project.slug}`)} data-transition="portal">
               <b>{project.name}</b>

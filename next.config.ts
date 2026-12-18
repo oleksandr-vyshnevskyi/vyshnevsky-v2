@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   experimental: { agentUpgrade: false },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [90],
     localPatterns: [{ pathname: "/media/**", search: "" }],
   },
   async redirects() {

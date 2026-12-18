@@ -16,7 +16,7 @@ export const qbl: Project = {
     pl: "Cały frontend wielostronicowego serwisu B2B według projektu agencji.",
   },
   site: "https://oleksandr-vyshnevskyi.github.io/QBL.github.io/",
-  cover: { file: "cover.webp", width: 1464, height: 823 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   content: {
     type: "story",
     chapters: [
@@ -29,8 +29,8 @@ export const qbl: Project = {
         shots: [
           {
             file: "qbl-menu.webp",
-            width: 1432,
-            height: 806,
+            width: 2880,
+            height: 1620,
             alt: { en: "Open product menu", pl: "Otwarte menu produktów" },
           },
         ],
@@ -45,8 +45,8 @@ export const qbl: Project = {
         shots: [
           {
             file: "qbl-references.webp",
-            width: 1432,
-            height: 806,
+            width: 2880,
+            height: 1620,
             alt: { en: "Reference highlights with filters", pl: "Wybrane referencje z filtrami" },
           },
         ],
@@ -61,8 +61,8 @@ export const qbl: Project = {
         shots: [
           {
             file: "qbl-planning.webp",
-            width: 1432,
-            height: 806,
+            width: 2880,
+            height: 1620,
             alt: { en: "Section about the planning process", pl: "Sekcja o procesie planowania" },
           },
         ],

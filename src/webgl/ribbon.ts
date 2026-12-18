@@ -95,6 +95,9 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   const last = items.length - 1;
+  const count = items.length;
+  const wrap = (index: number) => ((index % count) + count) % count;
+  const around = (distance: number) => distance - Math.round(distance / count) * count;
   const cards: Card[] = items.map((item) => ({
     item,
     still: createTexture(gl),
@@ -212,7 +215,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     gl.uniform1f(u.uY, narrow ? h * 0.14 : h * 0.085);
 
     cards.forEach((target, i) => {
-      const offset = (i - current) * (card.w + card.gap);
+      const offset = around(i - current) * (card.w + card.gap);
       if (Math.abs(offset) > w * 1.1 + card.w) return;
       target.shown = mix(target.shown, target.ready ? 1 : 0, 1 - Math.exp(-dt * 5));
       target.lit = mix(target.lit, i === active ? 1 : 0, 1 - Math.exp(-dt * 6));
@@ -315,11 +318,11 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     canvas.removeAttribute("data-dragging");
     if (event.type === "pointerup" && moved <= DRAG_START) {
       const box = canvas.getBoundingClientRect();
-      const index = Math.round(
-        current + (event.clientX - box.left - box.width / 2) / (card.w + card.gap),
+      const index = wrap(
+        Math.round(current + (event.clientX - box.left - box.width / 2) / (card.w + card.gap)),
       );
       if (index === active) onOpen(index);
-      else if (index >= 0 && index <= last) goTo(index, 1.1);
+      else goTo(index, 1.1);
       return;
     }
     aimed = true;

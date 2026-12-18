@@ -17,7 +17,7 @@ export const taskflow: Project = {
     pl: "Planer, który łączy cele na lata z tym, co zrobić dziś po południu.",
   },
   site: "https://taskflow-beige-gamma.vercel.app/",
-  cover: { file: "cover.webp", width: 1600, height: 900 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   note: {
     en: "You can try it without signing up, the demo account lives for a day. The source code is private for now.",
     pl: "Możesz wypróbować bez rejestracji, konto demo działa przez dobę. Kod źródłowy jest na razie prywatny.",
@@ -34,8 +34,8 @@ export const taskflow: Project = {
         shots: [
           {
             file: "tf-today.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Today screen with a day plan", pl: "Ekran Dziś z planem dnia" },
           },
         ],
@@ -50,14 +50,14 @@ export const taskflow: Project = {
         shots: [
           {
             file: "tf-goals.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Goals grouped by area of life", pl: "Cele według obszarów życia" },
           },
           {
             file: "tf-projects.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Projects with their progress", pl: "Projekty z postępem" },
           },
         ],
@@ -73,8 +73,8 @@ export const taskflow: Project = {
         shots: [
           {
             file: "tf-assistant.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Assistant panel next to the day plan",
               pl: "Panel asystenta obok planu dnia",
@@ -92,8 +92,8 @@ export const taskflow: Project = {
         shots: [
           {
             file: "tf-calendar.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Week in the calendar", pl: "Tydzień w kalendarzu" },
           },
         ],

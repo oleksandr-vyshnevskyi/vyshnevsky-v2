@@ -5,6 +5,7 @@ import {
   createTexture,
   fullScreenTriangle,
   pixelRatio,
+  imageAccept,
   uploadImage,
 } from "@/webgl/gl";
 
@@ -69,7 +70,7 @@ export function trackPreview() {
     if (!thumbs.has(source)) {
       thumbs.set(
         source,
-        fetch(source)
+        fetch(source, { headers: { Accept: imageAccept } })
           .then((response) => response.blob())
           .then((blob) =>
             createImageBitmap(blob, { resizeWidth: 960, resizeHeight: 540, resizeQuality: "high" }),

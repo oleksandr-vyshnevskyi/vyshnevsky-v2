@@ -12,7 +12,7 @@ export const htp: Project = {
   role: { en: "Design and frontend", pl: "Projekt i frontend" },
   stack: "HTML, CSS, JavaScript",
   site: "https://oleksandr-vyshnevskyi.github.io/HTP.github.io/",
-  cover: { file: "cover.webp", width: 1440, height: 810 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   review: "igor",
   content: {
     type: "brief",
@@ -28,8 +28,8 @@ export const htp: Project = {
       { en: "A phone call is always one click away", pl: "Telefon zawsze o jedno kliknięcie" },
     ],
     shots: [
-      { file: "screen-1.webp", width: 1440, height: 810 },
-      { file: "screen-2.webp", width: 1440, height: 810 },
+      { file: "screen-1.webp", width: 2880, height: 1620 },
+      { file: "screen-2.webp", width: 2880, height: 1620 },
     ],
   },
 };

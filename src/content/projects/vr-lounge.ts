@@ -12,7 +12,7 @@ export const vr: Project = {
   role: { en: "Design and frontend", pl: "Projekt i frontend" },
   stack: "HTML, CSS, JavaScript, GSAP",
   site: "https://oleksandr-vyshnevskyi.github.io/VRLounge2.github.io/",
-  cover: { file: "cover.webp", width: 1440, height: 810 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   content: {
     type: "brief",
     points: [
@@ -23,6 +23,6 @@ export const vr: Project = {
       { en: "Answers to common questions", pl: "Odpowiedzi na częste pytania" },
       { en: "Separate page with the visitor waiver", pl: "Osobna strona ze zgodą uczestnika" },
     ],
-    shots: [{ file: "screen-1.webp", width: 1440, height: 810 }],
+    shots: [{ file: "screen-1.webp", width: 2880, height: 1620 }],
   },
 };

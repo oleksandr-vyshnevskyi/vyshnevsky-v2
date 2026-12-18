@@ -20,6 +20,8 @@ export type ShowcaseItem = {
   kind: string;
   stack: string;
   image: string;
+  texture: string;
+  thumb: string;
   width: number;
   height: number;
   video?: string;
@@ -61,7 +63,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
         section: section.current,
         pin: pin.current,
         canvas: canvas.current,
-        items: items.map(({ image, video }) => ({ image, video })),
+        items: items.map(({ texture, video }) => ({ image: texture, video })),
         onActive: setActive,
         onOpen: () => openLink.current?.click(),
       });
@@ -163,7 +165,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
           {mode === "list" && (
             <ul className={styles.rows}>
               {items.map((item) => (
-                <li key={item.slug} data-string="row" data-preview={item.image}>
+                <li key={item.slug} data-string="row" data-preview={item.thumb}>
                   <Link href={item.href} data-transition="sheet">
                     <b>{item.name}</b>
                     <span>{item.kind}</span>

@@ -17,8 +17,7 @@ export const strata: Project = {
   },
   site: "https://oleksandr-vyshnevskyi.github.io/Strata.github.io/",
   code: "https://github.com/oleksandr-vyshnevskyi/Strata.github.io",
-  cover: { file: "cover.webp", width: 1232, height: 692 },
-  video: "cover.mp4",
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   content: {
     type: "story",
     chapters: [
@@ -31,8 +30,8 @@ export const strata: Project = {
         shots: [
           {
             file: "strata-night.webp",
-            width: 1600,
-            height: 900,
+            width: 2880,
+            height: 1620,
             alt: {
               en: "Night chapter with a close-up of the watch",
               pl: "Nocny rozdział ze zbliżeniem zegarka",
@@ -50,8 +49,8 @@ export const strata: Project = {
         shots: [
           {
             file: "strata-anatomy.webp",
-            width: 1600,
-            height: 900,
+            width: 2880,
+            height: 1620,
             alt: { en: "The watch taken apart into layers", pl: "Zegarek rozłożony na warstwy" },
           },
         ],
@@ -66,14 +65,14 @@ export const strata: Project = {
         shots: [
           {
             file: "strata-cast.webp",
-            width: 1600,
-            height: 900,
+            width: 2880,
+            height: 1620,
             alt: { en: "Choosing a version of the watch", pl: "Wybór wersji zegarka" },
           },
           {
             file: "strata-colours.webp",
-            width: 1600,
-            height: 900,
+            width: 2880,
+            height: 1620,
             alt: { en: "All four colours of the watch", pl: "Wszystkie cztery kolory zegarka" },
           },
         ],
@@ -89,8 +88,8 @@ export const strata: Project = {
         shots: [
           {
             file: "strata-phone.webp",
-            width: 1600,
-            height: 900,
+            width: 3600,
+            height: 1800,
             alt: {
               en: "Five chapters on phone screens",
               pl: "Pięć rozdziałów na ekranach telefonu",

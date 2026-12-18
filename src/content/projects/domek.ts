@@ -18,8 +18,7 @@ export const domek: Project = {
   },
   site: "https://domek-six.vercel.app/",
   code: "https://github.com/oleksandr-vyshnevskyi/domek",
-  cover: { file: "cover.webp", width: 1232, height: 692 },
-  video: "cover.mp4",
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   note: {
     en: "The demo is open: sign in as a guest or a host in one click. The interface is in Polish.",
     pl: "Demo jest otwarte: konto gościa lub gospodarza jednym kliknięciem. Interfejs jest po polsku.",
@@ -39,8 +38,8 @@ export const domek: Project = {
         shots: [
           {
             file: "domek-1.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Search results for Zakopane with filters",
               pl: "Wyniki wyszukiwania dla Zakopanego z filtrami",
@@ -61,8 +60,8 @@ export const domek: Project = {
         shots: [
           {
             file: "domek-3.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Booking page with the availability calendar",
               pl: "Strona rezerwacji z kalendarzem dostępności",
@@ -79,14 +78,14 @@ export const domek: Project = {
         shots: [
           {
             file: "domek-4.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Guest bookings", pl: "Rezerwacje gościa" },
           },
           {
             file: "domek-5.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Host panel with booking requests",
               pl: "Panel gospodarza z prośbami o rezerwację",

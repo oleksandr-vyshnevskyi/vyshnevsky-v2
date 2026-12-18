@@ -18,7 +18,7 @@ export const halny: Project = {
   },
   site: "https://halny-barbering.vercel.app/",
   code: "https://github.com/oleksandr-vyshnevskyi/halny-barbering",
-  cover: { file: "cover.webp", width: 1920, height: 1080 },
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   note: {
     en: "The interface is in Polish. Bookings are simulated, so feel free to try one.",
     pl: "Rezerwacje są symulowane, więc śmiało wypróbuj jedną.",
@@ -35,8 +35,8 @@ export const halny: Project = {
         shots: [
           {
             file: "halny-book.webp",
-            width: 1160,
-            height: 795,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Choosing a date and time in the booking panel",
               pl: "Wybór daty i godziny w panelu rezerwacji",
@@ -54,14 +54,14 @@ export const halny: Project = {
         shots: [
           {
             file: "halny-services.webp",
-            width: 1160,
-            height: 795,
+            width: 2880,
+            height: 2012,
             alt: { en: "Services page", pl: "Strona usług" },
           },
           {
             file: "halny-barbers.webp",
-            width: 1160,
-            height: 795,
+            width: 2880,
+            height: 2012,
             alt: { en: "Barbers page", pl: "Strona barberów" },
           },
         ],
@@ -77,8 +77,8 @@ export const halny: Project = {
         shots: [
           {
             file: "halny-story.webp",
-            width: 1160,
-            height: 795,
+            width: 2880,
+            height: 2012,
             alt: { en: "Page about the barbershop", pl: "Strona o barbershopie" },
           },
         ],

@@ -18,8 +18,7 @@ export const shelf: Project = {
   },
   site: "https://react-product-catalog-ecru.vercel.app/",
   code: "https://github.com/oleksandr-vyshnevskyi/react-product-catalog",
-  cover: { file: "cover.webp", width: 1232, height: 692 },
-  video: "cover.mp4",
+  cover: { file: "cover.webp", width: 3840, height: 2160 },
   content: {
     type: "story",
     chapters: [
@@ -32,14 +31,14 @@ export const shelf: Project = {
         shots: [
           {
             file: "shelf-list.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Catalogue with products", pl: "Katalog z produktami" },
           },
           {
             file: "shelf-empty.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Catalogue with no matching products",
               pl: "Katalog bez pasujących produktów",
@@ -58,8 +57,8 @@ export const shelf: Project = {
         shots: [
           {
             file: "shelf-item.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Product page", pl: "Strona produktu" },
           },
         ],
@@ -74,8 +73,8 @@ export const shelf: Project = {
         shots: [
           {
             file: "shelf-form.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: { en: "Review form with errors", pl: "Formularz opinii z błędami" },
           },
         ],
@@ -90,8 +89,8 @@ export const shelf: Project = {
         shots: [
           {
             file: "shelf-phone.webp",
-            width: 1160,
-            height: 810,
+            width: 2880,
+            height: 2012,
             alt: {
               en: "Three screens of the catalogue on a phone",
               pl: "Trzy ekrany katalogu na telefonie",
