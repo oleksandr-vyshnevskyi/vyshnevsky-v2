@@ -1,0 +1,78 @@
+.header {
+  position: fixed;
+  z-index: var(--layer-header);
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--pad);
+  color: var(--ink);
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--ease),
+    color 0.3s;
+}
+
+.header[data-on-dark],
+:global(html:has(main > [data-tone="dark"]:only-child)) .header {
+  color: #fff;
+}
+
+.header[data-hidden]:not(:focus-within) {
+  transform: translateY(-110%);
+}
+
+.header a {
+  pointer-events: auto;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.logo svg {
+  display: block;
+  width: 48px;
+  height: auto;
+  overflow: visible;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+  white-space: nowrap;
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .nav {
+    gap: 15px;
+    font-size: var(--text-small);
+  }
+
+  .logo svg {
+    width: 42px;
+  }
+}
+
+@media (max-width: 350px) {
+  .nav {
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .language {
+    min-width: 24px;
+  }
+}

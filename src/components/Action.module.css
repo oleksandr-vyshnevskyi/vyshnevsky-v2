@@ -1,0 +1,66 @@
+.button {
+  --fill: var(--lens);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  transition: transform 0.2s;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s var(--ease-fill);
+}
+
+.button:focus-visible {
+  outline-color: var(--ink);
+  border-radius: 26px;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.72em) / 100% 1px
+    no-repeat;
+}
+
+.link[data-plucked] {
+  background: none;
+}
+
+.link:active {
+  opacity: 0.6;
+}
+
+.link :global(.string) {
+  top: calc(50% + 0.72em);
+}
+
+@media (hover: hover) {
+  .button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
