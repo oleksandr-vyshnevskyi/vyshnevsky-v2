@@ -33,6 +33,7 @@ export function CopyEmail({ email, text }: CopyEmailProps) {
         ref={button}
         type="button"
         className={styles.mail}
+        data-track="email-copy"
         aria-label={`${text.copyLabel}: ${email}`}
         onClick={copy}
       >

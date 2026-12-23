@@ -34,6 +34,8 @@ export function LanguageSwitch({ locale, label, className }: LanguageSwitchProps
       lang={next}
       aria-label={`${next.toUpperCase()}, ${label}`}
       className={className}
+      data-track="language"
+      data-track-to={next}
       onClick={onClick}
     >
       {next.toUpperCase()}

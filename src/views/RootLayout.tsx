@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/Analytics";
 import { Header } from "@/components/Header";
 import { MotionFlag } from "@/components/MotionFlag";
 import { SkipLink } from "@/components/SkipLink";
@@ -38,6 +39,7 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
         </main>
         <Effects />
         <Transitions />
+        <Analytics />
       </body>
     </html>
   );
