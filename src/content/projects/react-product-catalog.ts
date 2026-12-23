@@ -4,6 +4,7 @@ export const shelf: Project = {
   slug: "react-product-catalog",
   name: "Shelf",
   year: "2026",
+  group: "product",
   kind: { en: "React product catalogue", pl: "Katalog produktów w React" },
   summary: {
     en: "A single-page product catalogue on a public API that behaves like a real app: routing, data loading, search and forms.",

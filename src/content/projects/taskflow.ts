@@ -4,6 +4,7 @@ export const taskflow: Project = {
   slug: "taskflow",
   name: "TaskFlow",
   year: "2026",
+  group: "product",
   kind: { en: "Full-stack planner", pl: "Planer full-stack" },
   summary: {
     en: "A planner for any horizon, from today to several years. It suggests what to do now, forecasts whether you will make it and turns plain notes into tasks.",

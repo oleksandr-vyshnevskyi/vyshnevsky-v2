@@ -99,6 +99,11 @@ html:has(main > [data-tone="dark"]:only-child) body {
   pointer-events: none;
 }
 
+[data-fill][data-pressed]:not(:disabled, [aria-pressed="true"])::before {
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.5s cubic-bezier(0.3, 0, 0.15, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

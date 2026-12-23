@@ -11,11 +11,11 @@ import {
   uploadImage,
 } from "./gl";
 
-const VERTEX = `in vec2 a;uniform vec2 uS,uR;uniform float uO,uV,uC,uY;out vec2 t;out float k;
-void main(){vec3 q=vec3(uO+a.x*uS.x,a.y*uS.y,0.);float n=q.x/(uR.x*.5);float s=sign(uV)*pow(abs(uV),.9);
-q.y*=1.+n*(.07+s*.07);q.x+=cos(a.y*3.1416)*s*uS.x*.04;
-q.y+=sin(n*3.1+.55)*uS.y*(.09*min(1.,.6*uR.x/uS.x)+abs(s)*.03)*-1.+sin(n*2.1)*s*uS.y*.07;
-q.z=-n*n*uR.x*.12+cos(n*2.6)*uR.x*(.015+abs(s)*.03)-uC*uR.y*.45;
+const VERTEX = `in vec2 a;uniform vec2 uS,uR;uniform float uO,uV,uC,uY,uK;out vec2 t;out float k;
+void main(){vec3 q=vec3(uO+a.x*uS.x,a.y*uS.y,0.);float n=q.x/(uR.x*.5);float s=sign(uV)*pow(abs(uV),.9)*uK;
+q.y*=1.+n*(.07*uK+s*.07);q.x+=cos(a.y*3.1416)*s*uS.x*.04;
+q.y+=sin(n*3.1+.55)*uS.y*(.09*min(1.,.6*uR.x/uS.x)*uK+abs(s)*.03)*-1.+sin(n*2.1)*s*uS.y*.07;
+q.z=-n*n*uR.x*.12*uK+cos(n*2.6)*uR.x*(.015*uK+abs(s)*.03)-uC*uR.y*.45;
 float D=uR.y*1.5;t=vec2(a.x+.5,.5-a.y);k=n;gl_Position=vec4(q.x*2./uR.x*D,(q.y+uY)*2./uR.y*D,0.,D-q.z);}`;
 
 const FRAGMENT = `in vec2 t;in float k;uniform sampler2D uA,uB;uniform vec2 uS;uniform float uM,uV,uL,uD;out vec4 o;
@@ -133,7 +133,8 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     last: number;
   } | null = null;
 
-  const span = () => section.offsetHeight - pin.offsetHeight;
+  let spare = 0;
+  const span = () => section.clientHeight - spare - pin.offsetHeight;
   const top = () => section.getBoundingClientRect().top + window.scrollY;
   const yOf = (index: number) => top() + span() * (0.04 + (0.92 * index) / last);
   const goTo = (index: number, duration = 1.2) =>
@@ -188,6 +189,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
 
   const measure = () => {
     narrow = window.innerWidth <= NARROW;
+    spare = parseFloat(getComputedStyle(section).paddingBottom) || 0;
     const w = pin.clientWidth;
     const h = pin.clientHeight;
     const ratio = pixelRatio();
@@ -212,6 +214,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     gl.uniform2f(u.uS, card.w, card.h);
     gl.uniform1f(u.uV, clamp(bend.value, -1.3, 1.3));
     gl.uniform1f(u.uC, 0);
+    gl.uniform1f(u.uK, narrow ? 0.35 : 1);
     gl.uniform1f(u.uY, narrow ? h * 0.14 : h * 0.085);
 
     cards.forEach((target, i) => {
@@ -351,6 +354,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
 
   const observer = new ResizeObserver(measure);
   observer.observe(pin);
+  observer.observe(section);
   measure();
   gsap.ticker.add(tick);
 

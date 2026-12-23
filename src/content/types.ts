@@ -35,7 +35,17 @@ export type Dictionary = {
     zoom: string;
     imageMissing: string;
   };
-  projects: { title: string };
+  projects: {
+    title: string;
+    stack: string;
+    type: string;
+    all: string;
+    reset: string;
+    stacks: Record<"react" | "motion" | "wordpress" | "html", string>;
+    groups: Record<ProjectGroup, string>;
+    whole: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+    part: string;
+  };
   contact: {
     invite: string;
     copyLabel: string;
@@ -91,10 +101,13 @@ export type SceneText = {
   won: string[];
 };
 
+export type ProjectGroup = "product" | "client" | "concept";
+
 export type Project = {
   slug: string;
   name: string;
   year: string;
+  group: ProjectGroup;
   kind: Localized<string>;
   summary: Localized<string>;
   role: Localized<string>;

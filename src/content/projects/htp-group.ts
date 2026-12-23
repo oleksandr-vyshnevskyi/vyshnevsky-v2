@@ -4,6 +4,7 @@ export const htp: Project = {
   slug: "htp-group",
   name: "HTP Group",
   year: "2025",
+  group: "client",
   kind: { en: "Corporate website", pl: "Strona firmowa" },
   summary: {
     en: "A website for an American IT company that finds specialists, runs remote teams and handles payroll.",

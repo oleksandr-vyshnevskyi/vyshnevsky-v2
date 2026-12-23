@@ -4,6 +4,7 @@ export const strata: Project = {
   slug: "strata",
   name: "STRATA",
   year: "2026",
+  group: "concept",
   kind: { en: "3D product landing", pl: "Landing produktowy 3D" },
   summary: {
     en: "A concept landing page for a rugged field chronograph. One continuous scene follows the scroll through five chapters.",

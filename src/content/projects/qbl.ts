@@ -4,6 +4,7 @@ export const qbl: Project = {
   slug: "qbl",
   name: "QBL Systems",
   year: "2023",
+  group: "client",
   kind: { en: "B2B website", pl: "Strona B2B" },
   summary: {
     en: "A website for a maker of industrial storage and shelving systems, with a product catalogue, references and technology pages.",

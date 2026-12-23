@@ -4,6 +4,7 @@ export const domek: Project = {
   slug: "domek",
   name: "Domek",
   year: "2026",
+  group: "product",
   kind: { en: "Full-stack booking platform", pl: "Platforma rezerwacji full-stack" },
   summary: {
     en: "A marketplace for short stays in Poland. Guests search and book, hosts publish listings and confirm requests, an admin moderates the catalogue.",

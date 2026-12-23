@@ -4,6 +4,7 @@ export const nations: Project = {
   slug: "nations-on-fire",
   name: "Nations On Fire",
   year: "2023",
+  group: "client",
   kind: { en: "Foundation website", pl: "Strona fundacji" },
   summary: {
     en: "A multi-page website for a Polish foundation that organises events around the world.",

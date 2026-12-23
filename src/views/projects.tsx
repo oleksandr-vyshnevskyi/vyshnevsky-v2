@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Picture } from "@/components/Picture";
+import { ProjectIndex, type IndexRow } from "@/components/projects/ProjectIndex";
 import { getDictionary } from "@/content";
 import { projects } from "@/content/projects";
+import { stackTags } from "@/lib/filters";
 import { localePath, type Locale } from "@/lib/i18n";
 import { mediaUrl, shortStack, sizedUrl } from "@/lib/media";
 import { pageMetadata } from "@/lib/site";
@@ -15,36 +15,26 @@ const newestFirst = [...projects].sort((a, b) => Number(b.year) - Number(a.year)
 
 export function ProjectsView({ locale: lang }: { locale: Locale }) {
   const text = getDictionary(lang);
+  const rows: IndexRow[] = newestFirst.map((project) => {
+    const cover = mediaUrl(project, project.cover.file);
+    return {
+      slug: project.slug,
+      href: localePath(lang, `/projects/${project.slug}`),
+      name: project.name,
+      kind: project.kind[lang],
+      stack: shortStack(project.stack),
+      year: project.year,
+      preview: sizedUrl(cover, 1080),
+      cover: { src: cover, width: project.cover.width, height: project.cover.height },
+      tags: stackTags(project.stack),
+      group: project.group,
+    };
+  });
 
   return (
     <section className={styles.page}>
       <h1>{text.projects.title}</h1>
-      <ul className={styles.index}>
-        {newestFirst.map((project) => (
-          <li
-            key={project.slug}
-            data-string="row"
-            data-preview={sizedUrl(mediaUrl(project, project.cover.file), 1080)}
-          >
-            <Link href={localePath(lang, `/projects/${project.slug}`)} data-transition="portal">
-              <b>{project.name}</b>
-              <span>{project.kind[lang]}</span>
-              <span>{shortStack(project.stack)}</span>
-              <span>{project.year}</span>
-              <span className={styles.thumb}>
-                <Picture
-                  src={mediaUrl(project, project.cover.file)}
-                  alt=""
-                  width={project.cover.width}
-                  height={project.cover.height}
-                  sizes="112px"
-                  missing=""
-                />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ProjectIndex rows={rows} text={text.projects} locale={lang} />
     </section>
   );
 }

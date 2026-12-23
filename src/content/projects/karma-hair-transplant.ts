@@ -4,6 +4,7 @@ export const karma: Project = {
   slug: "karma-hair-transplant",
   name: "Karma Hair",
   year: "2023",
+  group: "client",
   kind: { en: "Landing page for a clinic", pl: "Landing kliniki" },
   summary: {
     en: "A page in German for a hair clinic in Munich.",

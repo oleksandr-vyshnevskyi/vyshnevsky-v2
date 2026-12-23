@@ -68,8 +68,8 @@
 }
 
 .work[data-mode="ribbon"] {
-  height: calc(100svh + 250vh);
-  padding: 0;
+  height: calc(100svh + 250vh + 120px);
+  padding: 0 0 120px;
 }
 
 .work[data-mode="list"] {

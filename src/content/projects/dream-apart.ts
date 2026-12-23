@@ -4,6 +4,7 @@ export const dream: Project = {
   slug: "dream-apart",
   name: "Dream Apart",
   year: "2023",
+  group: "client",
   kind: { en: "Apartment booking interface", pl: "Interfejs rezerwacji apartamentów" },
   summary: {
     en: "An interface for booking holiday apartments in the Polish mountains.",

@@ -4,6 +4,7 @@ export const levantine: Project = {
   slug: "levantine-collective",
   name: "Levantine Collective",
   year: "2025",
+  group: "client",
   kind: { en: "Page for a cultural collective", pl: "Strona kolektywu kulturalnego" },
   summary: {
     en: "A page for a creative community in London that tells the stories of the Levant through art and craft.",

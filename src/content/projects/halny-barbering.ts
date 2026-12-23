@@ -4,6 +4,7 @@ export const halny: Project = {
   slug: "halny-barbering",
   name: "Halny",
   year: "2026",
+  group: "concept",
   kind: { en: "Barbershop website", pl: "Strona barbershopu" },
   summary: {
     en: "A concept site for a fictional barbershop with two locations: a strong visual identity and a complete online booking flow.",

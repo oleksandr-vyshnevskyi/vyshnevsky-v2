@@ -36,7 +36,7 @@
 
 .button:active {
   transform: scale(0.97);
-  transition-duration: 0.12s;
+  transition-duration: 0.2s;
 }
 
 .link {
@@ -45,6 +45,7 @@
   align-items: center;
   min-height: 44px;
   background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.72em) / 100% 1px no-repeat;
+  transition: opacity 0.25s;
 }
 
 .link[data-plucked] {
@@ -53,6 +54,7 @@
 
 .link:active {
   opacity: 0.6;
+  transition-duration: 0.08s;
 }
 
 .link :global(.string) {

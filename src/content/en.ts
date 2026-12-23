@@ -122,7 +122,22 @@ export const en: Dictionary = {
     touch: "Get in touch",
     up: "Back to top",
   },
-  projects: { title: "All projects" },
+  projects: {
+    title: "All projects",
+    stack: "Stack",
+    type: "Type",
+    all: "All",
+    reset: "Show all",
+    stacks: {
+      react: "React / Next.js",
+      motion: "3D and motion",
+      wordpress: "WordPress",
+      html: "HTML / CSS / JS",
+    },
+    groups: { product: "Products", client: "Client sites", concept: "Concepts" },
+    whole: { one: "{n} project", other: "{n} projects" },
+    part: "{shown} of {total} projects",
+  },
   contact: {
     invite: "Looking for a frontend developer for your team? Write to me, I will be glad to talk.",
     copyLabel: "Copy email address",

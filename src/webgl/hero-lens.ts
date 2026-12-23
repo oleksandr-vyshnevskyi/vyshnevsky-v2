@@ -12,13 +12,13 @@ import {
 } from "./gl";
 
 const FRAGMENT = `uniform sampler2D uP,uA,uB;uniform vec2 uR,uC,uW;uniform vec4 uQ,uN,uM;uniform float uD,uL,uT;out vec4 o;
-float ink(sampler2D s,vec4 r,vec2 p){vec2 c=(p-r.xy)/r.zw;if(c.x<0.||c.y<0.||c.x>1.||c.y>1.)return 0.;return texture(s,c).a;}
+float ink(sampler2D s,vec4 r,vec2 p){vec2 c=(p-r.xy)/r.zw;if(c.x<0.||c.y<0.||c.x>1.||c.y>1.)return 0.;return textureLod(s,c,0.).a;}
 vec4 see(vec2 p,float k){
 float a=max(ink(uA,uN,p),ink(uB,uM,p));
 vec3 lt=mix(vec3(.957,.961,.953),vec3(.89,.902,.89),smoothstep(.0,.78,length((p/uR-vec2(.5,.38))/vec2(.7,.75))));lt=mix(lt,vec3(.925,.937,.925),smoothstep(.72,1.,p.y/uR.y)*.6);
 vec3 gr=mix(vec3(.13,.48,.34),vec3(.075,.33,.23),smoothstep(0.,.8,length((p/uR-vec2(.5,.4))/vec2(.7,.8))));
 vec3 b=mix(mix(lt,vec3(.067,.086,.075),a),mix(gr,vec3(.953,.945,.902),a),k);
-vec2 c=(p-uQ.xy)/uQ.zw;if(c.x>0.&&c.y>0.&&c.x<1.&&c.y<1.){vec4 f=texture(uP,c);vec3 n=f.a>0.?f.rgb/f.a:vec3(0.);float g=pow(clamp((dot(n,vec3(.299,.587,.114))-.02)*1.22,0.,1.),.86);n=mix(vec3(g),n,k);b=mix(b,n,f.a);}
+vec2 c=(p-uQ.xy)/uQ.zw;if(c.x>0.&&c.y>0.&&c.x<1.&&c.y<1.){vec4 f=textureLod(uP,c,0.);vec3 n=f.a>0.?f.rgb/f.a:vec3(0.);float g=pow(clamp((dot(n,vec3(.299,.587,.114))-.02)*1.22,0.,1.),.86);n=mix(vec3(g),n,k);b=mix(b,n,f.a);}
 return vec4(b,1.);}
 void main(){vec2 x=vec2(gl_FragCoord.x,uR.y*uD-gl_FragCoord.y)/uD;vec2 v=x-uC;
 float sp=length(uW);if(sp>.001){vec2 d=uW/sp;float al=dot(v,d);float s=min(sp,.32);v+=d*al*(1./(1.+s)-1.);vec2 q=vec2(-d.y,d.x);v+=q*dot(v,q)*s*.6;}

@@ -4,6 +4,7 @@ export const ski: Project = {
   slug: "skicarv",
   name: "SkiCarv",
   year: "2023",
+  group: "client",
   kind: { en: "Ski school booking page", pl: "Strona zapisów do szkoły narciarskiej" },
   summary: {
     en: "A page where people sign up for ski lessons and rent equipment.",

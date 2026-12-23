@@ -4,6 +4,7 @@ export const adAerospace: Project = {
   slug: "ad-aerospace",
   name: "AD Aerospace",
   year: "2026",
+  group: "client",
   kind: { en: "Corporate website redesign", pl: "Redesign strony firmowej" },
   summary: {
     en: "A new website for a British manufacturer of aircraft video surveillance systems: new look, new structure and a catalogue the team edits without a developer.",

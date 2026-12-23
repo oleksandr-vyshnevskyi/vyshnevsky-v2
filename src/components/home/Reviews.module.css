@@ -100,7 +100,9 @@
   overflow: hidden;
   border: 1.5px solid var(--cream);
   border-radius: 50%;
-  transition: color 0.3s;
+  transition:
+    color 0.3s,
+    transform 0.35s var(--ease-fill);
 }
 
 .turn button::before {
@@ -123,6 +125,10 @@
 
 .turn button:active {
   transform: scale(0.94);
+}
+
+.turn button[data-pressed] {
+  color: var(--lens);
 }
 
 .turn svg {

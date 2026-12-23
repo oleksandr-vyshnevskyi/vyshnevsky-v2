@@ -4,6 +4,7 @@ export const kaas: Project = {
   slug: "kaas-kitchens",
   name: "KAAS Kitchens",
   year: "2025",
+  group: "client",
   kind: { en: "Website for a kitchen maker", pl: "Strona producenta kuchni" },
   summary: {
     en: "A website for a furniture company in Kazakhstan that makes kitchens and wardrobes and has its own showrooms.",

@@ -273,6 +273,10 @@
   transition: transform 0.9s var(--ease);
 }
 
+.tabs button[data-pressed] {
+  color: #fff;
+}
+
 @media (hover: hover) {
   .tabs button:hover {
     color: #fff;

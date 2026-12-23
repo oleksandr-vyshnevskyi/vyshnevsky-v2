@@ -4,6 +4,7 @@ export const vr: Project = {
   slug: "vr-lounge",
   name: "VR Lounge",
   year: "2023",
+  group: "client",
   kind: { en: "Landing page for a VR venue", pl: "Landing salonu VR" },
   summary: {
     en: "A page for a virtual reality venue near Chicago: what to try, what it costs and how to get there.",
