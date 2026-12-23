@@ -40,6 +40,7 @@ export function Experience({ text, tools }: ExperienceProps) {
                             width={192}
                             height={192}
                             sizes="48px"
+                            unoptimized={logo.file.endsWith(".svg")}
                           />
                         ))}
                       </span>
