@@ -41,18 +41,57 @@
 }
 
 .jobs b {
+  --tile: clamp(38px, 3.1vw, 48px);
+
+  position: relative;
+  padding-left: calc(var(--tile) + clamp(14px, 1.4vw, 22px));
   font-size: var(--text-row);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.08;
 }
 
-.jobs button span {
+.logos {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--tile);
+  height: var(--tile);
+  transform: translateY(-50%);
+}
+
+.logos img {
+  display: block;
+  width: var(--tile);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  box-shadow: 0 0 0 3px var(--light);
+  transition: transform 0.5s var(--ease);
+}
+
+.logos img:not(:only-child) {
+  position: absolute;
+  width: 64%;
+  box-shadow: 0 0 0 2px var(--light);
+}
+
+.logos img:first-child:not(:only-child) {
+  top: 0;
+  left: 0;
+}
+
+.logos img + img {
+  right: 0;
+  bottom: 0;
+}
+
+.jobs button > span {
   color: var(--soft);
   transition: color 0.3s;
 }
 
-.jobs button span:nth-of-type(2) {
+.jobs button > span:nth-of-type(2) {
   text-align: right;
 }
 
@@ -149,22 +188,34 @@
     transform: rotate(90deg);
   }
 
+  .jobs button:hover .logos img {
+    transform: rotate(-6deg);
+  }
+
+  .jobs button:hover .logos img + img {
+    transform: rotate(6deg) translate(3px, 2px);
+  }
+
   .jobs [aria-expanded="true"]:hover i {
     transform: rotate(135deg);
   }
 }
 
 @media (max-width: 760px) {
+  .jobs b {
+    --tile: 32px;
+  }
+
   .jobs button {
     grid-template-columns: minmax(0, 1fr) 20px;
     gap: 3px 16px;
   }
 
-  .jobs button span {
+  .jobs button > span {
     grid-column: 1;
   }
 
-  .jobs button span:nth-of-type(2) {
+  .jobs button > span:nth-of-type(2) {
     text-align: left;
   }
 

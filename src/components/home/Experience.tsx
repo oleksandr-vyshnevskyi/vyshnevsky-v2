@@ -1,7 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
+import Image from "next/image";
 import { Lip } from "@/components/Lip";
+import { companyLogos } from "@/content/logos";
 import type { Dictionary } from "@/content/types";
 import styles from "./Experience.module.css";
 
@@ -27,7 +29,23 @@ export function Experience({ text, tools }: ExperienceProps) {
                   aria-controls={`${id}-${index}`}
                   onClick={() => setOpen(expanded ? -1 : index)}
                 >
-                  <b>{job.company}</b>
+                  <b>
+                    {companyLogos[job.company] && (
+                      <span className={styles.logos} aria-hidden="true">
+                        {companyLogos[job.company].map((logo) => (
+                          <Image
+                            key={logo.file}
+                            src={`/media/logos/${logo.file}`}
+                            alt=""
+                            width={192}
+                            height={192}
+                            sizes="48px"
+                          />
+                        ))}
+                      </span>
+                    )}
+                    {job.company}
+                  </b>
                   <span>{job.role}</span>
                   <span>{job.years}</span>
                   <i aria-hidden="true" />
