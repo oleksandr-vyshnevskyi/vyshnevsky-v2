@@ -1,31 +1,25 @@
 # vyshnevsky.com
 
-Portfolio of Oleksandr Vyshnevskyi, Frontend Developer. English at `/`, Polish at `/pl`.
+Portfolio of Oleksandr Vyshnevskyi, Frontend Developer.
 
-Built with Next.js, TypeScript, GSAP, Lenis and plain WebGL2.
+**Live:** [vyshnevsky-v2-mu.vercel.app](https://vyshnevsky-v2-mu.vercel.app)
+
+Next.js 16, React 19, TypeScript, GSAP, Lenis, WebGL2. English and Polish, statically generated.
+
+## What is inside
+
+- **Hero lens.** A liquid lens over the portrait, written as a raw WebGL2 fragment shader without Three.js. It refracts the photo and the name in real time and follows the cursor, or drifts on its own on touch screens.
+- **Project ribbon.** Scroll-driven cards on a bending mesh with their own vertex and fragment shaders. The ribbon loops, reacts to scroll speed and can be dragged.
+- **Page transitions.** A shader portal opens from a project link into its page.
+- **Project filters.** Filter by stack and type, with the state kept in the URL, so a filtered list can be shared as a link. Rows animate into place.
+- **Two languages without a library.** Shared views for `/` and `/pl`, typed dictionaries, localized metadata and sitemap.
+- **Care for every visitor.** Keyboard navigation, screen reader labels, reduced motion support, and a plain fallback when WebGL is not available.
+- **Screenshots from code.** Project screenshots are captured by a Playwright script with recipes for each site.
+
+## Run locally
 
 ```bash
 npm install
 cp .env.example .env.local
 npm run dev
 ```
-
-`NEXT_PUBLIC_CONTACT_EMAIL` is the address shown on the contact page.
-
-Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
-
-## Adding a project
-
-1. Put the pictures in `public/media/<slug>/`: `cover.webp` (16:9), optional `cover.mp4`, and the screenshots.
-2. Copy a file in `src/content/projects/` to `<slug>.ts` and fill in the texts in both languages.
-3. Add it to the list in `src/content/projects/index.ts`. A project with `featured` set appears on the ribbon on the home page.
-
-The project page, its social image, the sitemap entry and both language versions are generated from that file.
-
-## Where things are
-
-- `src/content` texts in both languages, projects and reviews
-- `src/views` pages shared by both languages; `src/app/(en)` and `src/app/(pl)` only route to them
-- `src/webgl` hero lens, project ribbon, page portal, screenshot loupe
-- `src/effects` smooth scroll, page transitions, link strings, section edges, row previews
-- `src/styles/tokens.css` colours, type scale, spacing
