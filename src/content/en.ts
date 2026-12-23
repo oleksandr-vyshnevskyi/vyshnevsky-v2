@@ -102,7 +102,7 @@ export const en: Dictionary = {
     kit: [
       {
         label: "Interface",
-        value: "React, Next.js, TypeScript, TanStack Query, React Hook Form, Zod",
+        value: "JavaScript, TypeScript, React, Next.js, TanStack Query, React Hook Form, Zod",
       },
       { label: "Motion and 3D", value: "GSAP, Three.js, Lenis" },
       { label: "Styling", value: "Tailwind CSS, SCSS, responsive layouts, accessibility" },
