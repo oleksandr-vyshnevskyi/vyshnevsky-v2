@@ -67,7 +67,17 @@
   aspect-ratio: 1;
   border-radius: 28%;
   box-shadow: 0 0 0 3px var(--light);
-  transition: transform 0.5s var(--ease);
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.85;
+  transition:
+    transform 0.5s var(--ease),
+    filter 0.5s,
+    opacity 0.5s;
+}
+
+[data-open] .logos img {
+  filter: none;
+  opacity: 1;
 }
 
 .logos img:not(:only-child) {
@@ -189,6 +199,8 @@
   }
 
   .jobs button:hover .logos img {
+    filter: none;
+    opacity: 1;
     transform: rotate(-6deg);
   }
 
