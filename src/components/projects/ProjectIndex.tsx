@@ -118,8 +118,31 @@ export function ProjectIndex({ rows, text, locale }: Props) {
   const choose = (next: Filter) => {
     const id = ++run.current;
     const list = listRef.current;
-    if (!list || !prefersMotion()) {
+    if (!list) {
       writeFilter(next);
+      return;
+    }
+    if (!prefersMotion()) {
+      list.getAnimations().forEach((animation) => animation.cancel());
+      const out = list.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 160,
+        easing: "ease-in",
+        fill: "forwards",
+      });
+      out.finished
+        .catch(() => undefined)
+        .then(() => {
+          if (id !== run.current) return;
+          writeFilter(next);
+          requestAnimationFrame(() => {
+            list.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 300,
+              easing: "ease-out",
+              fill: "backwards",
+            });
+            out.cancel();
+          });
+        });
       return;
     }
     const visible = new Set(

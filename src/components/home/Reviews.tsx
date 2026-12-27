@@ -56,11 +56,24 @@ export function Reviews({ locale, text }: ReviewsProps) {
     const next = (shown + step + reviews.length) % reviews.length;
     const area = deck.current;
     const figure = area?.children[next] as HTMLElement | undefined;
-    if (!area || !figure || !prefersMotion()) {
+    if (!area || !figure) {
       setShown(next);
       return;
     }
     busy.current = true;
+    if (!prefersMotion()) {
+      const leaving = area.children[shown] as HTMLElement | undefined;
+      await leaving
+        ?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in" })
+        .finished.catch(() => {});
+      setShown(next);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      await figure
+        .animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" })
+        .finished.catch(() => {});
+      busy.current = false;
+      return;
+    }
     const box = area.getBoundingClientRect();
     const x = origin?.x ?? (step > 0 ? box.width : 0);
     const y = origin?.y ?? box.height * 0.6;

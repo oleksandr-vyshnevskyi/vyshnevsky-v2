@@ -101,6 +101,16 @@ export function Transitions() {
       return true;
     };
 
+    const fadeThrough = async (path: string) => {
+      const root = document.documentElement;
+      root.setAttribute("data-switching", "");
+      await wait(170);
+      await arrive(path);
+      await imagesNearTop(IMAGE_WAIT);
+      root.removeAttribute("data-switching");
+      return true;
+    };
+
     const riseSheet = async (path: string) => {
       const main = document.querySelector<HTMLElement>("main");
       const pen = behind.getContext("2d");
@@ -149,7 +159,6 @@ export function Transitions() {
       const url = new URL(link.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname)
         return;
-      if (!prefersMotion() || !supportsWebGL2()) return;
       event.preventDefault();
       if (busy) return;
       busy = true;
@@ -162,16 +171,19 @@ export function Transitions() {
       const path = url.pathname + url.search + url.hash;
       try {
         const done =
-          kind === "sheet"
-            ? await riseSheet(path)
-            : await throughPortal(
-                path,
-                at,
-                link.dataset.glass === "0" ? 0 : 1,
-                Number(link.dataset.duration) || 1.3,
-              );
+          !prefersMotion() || !supportsWebGL2()
+            ? await fadeThrough(path)
+            : kind === "sheet"
+              ? await riseSheet(path)
+              : await throughPortal(
+                  path,
+                  at,
+                  link.dataset.glass === "0" ? 0 : 1,
+                  Number(link.dataset.duration) || 1.3,
+                );
         if (!done) router.push(path);
       } finally {
+        document.documentElement.removeAttribute("data-switching");
         lens.hidden = true;
         behind.hidden = true;
         busy = false;

@@ -42,9 +42,17 @@ export type HeroLensParts = {
   photo: HTMLImageElement;
   names: HTMLElement[];
   colour: string;
+  still?: boolean;
 };
 
-export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensParts) {
+export function createHeroLens({
+  hero,
+  canvas,
+  photo,
+  names,
+  colour,
+  still = false,
+}: HeroLensParts) {
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     antialias: false,
@@ -138,6 +146,7 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
     const { w, h, ratio } = size;
     const narrow = w <= NARROW;
     const scrolled = clamp(window.scrollY / h, 0, 1);
+    const drift = still ? 0 : scrolled;
     const now = performance.now() / 1000;
     lens.time += dt;
 
@@ -150,6 +159,9 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
     if (manual) {
       targetX = pointer.x;
       targetY = pointer.y + window.scrollY;
+    } else if (auto && now > touchUntil && still) {
+      targetX = w * 0.5;
+      targetY = narrow ? h * 0.4 : h * 0.48;
     } else if (auto && now > touchUntil) {
       const a = lens.time * 0.42;
       targetX = w * (0.5 + Math.sin(a) * 0.31);
@@ -184,20 +196,20 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
     radius.step(targetRadius, dt);
     radius.value = Math.max(0, radius.value);
 
-    const lean = pointer.x > 0 && !narrow ? clamp((pointer.x / w - 0.5) * 2, -1, 1) : 0;
+    const lean = pointer.x > 0 && !narrow && !still ? clamp((pointer.x / w - 0.5) * 2, -1, 1) : 0;
     lens.parallax = mix(lens.parallax, lean, 1 - Math.exp(-dt * 4));
-    const apart = scrolled * scrolled * 1.1 + scrolled * 0.25;
+    const apart = drift * drift * 1.1 + drift * 0.25;
 
     gl.uniform2f(u.uR, w, h);
     gl.uniform1f(u.uD, ratio);
     gl.uniform2f(u.uC, lens.x, lens.y);
     gl.uniform1f(u.uL, radius.value);
     gl.uniform2f(u.uW, lens.vx / 5200, lens.vy / 5200);
-    gl.uniform1f(u.uT, now % 1000);
+    gl.uniform1f(u.uT, still ? 0 : now % 1000);
     gl.uniform4f(
       u.uQ,
       frame.x - lens.parallax * 9,
-      frame.y + scrolled * h * 0.16 + (1 - intro.value) * h * 0.05,
+      frame.y + drift * h * 0.16 + (1 - intro.value) * h * 0.05,
       frame.w,
       frame.h + 2,
     );
@@ -206,7 +218,7 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
       const side = i ? 1 : -1;
       const x =
         mix(w / 2, word.x, narrow ? 1 : intro.value) + side * apart * w * 0.32 + lens.parallax * 5;
-      const y = word.y + scrolled * h * 0.1 + (narrow ? (1 - intro.value) * word.size * 1.4 : 0);
+      const y = word.y + drift * h * 0.1 + (narrow ? (1 - intro.value) * word.size * 1.4 : 0);
       gl.uniform4f(location, x - word.w / 2, y - word.h / 2, word.w, word.h);
     });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -300,7 +312,8 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
       ready = true;
       draw(0);
       hero.setAttribute("data-lens", "");
-      gsap.to(intro, { value: 1, duration: 1.5, ease: "expo.out" });
+      if (still) intro.value = 1;
+      else gsap.to(intro, { value: 1, duration: 1.5, ease: "expo.out" });
       gsap.ticker.add(tick);
       observer.observe(hero);
     },

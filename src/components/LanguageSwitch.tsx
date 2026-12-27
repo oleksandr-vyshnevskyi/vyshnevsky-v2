@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { isPlainClick } from "@/lib/click";
 import { localePath, otherLocale, stripLocale, type Locale } from "@/lib/i18n";
-import { prefersMotion } from "@/lib/motion";
 import { rememberPlace } from "@/lib/place";
 
 const FADE_OUT = 160;
@@ -19,10 +18,6 @@ export function LanguageSwitch({ locale, label, className }: LanguageSwitchProps
     if (!isPlainClick(event)) return;
     event.preventDefault();
     rememberPlace(href);
-    if (!prefersMotion()) {
-      window.location.assign(href);
-      return;
-    }
     document.documentElement.setAttribute("data-switching", "");
     window.setTimeout(() => window.location.assign(href), FADE_OUT);
   };

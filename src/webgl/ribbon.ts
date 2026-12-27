@@ -54,6 +54,7 @@ export type RibbonParts = {
   items: RibbonItem[];
   onActive: (index: number) => void;
   onOpen: (index: number) => void;
+  still?: boolean;
 };
 
 function mesh() {
@@ -71,7 +72,15 @@ function mesh() {
   return { vertices: new Float32Array(vertices), indices: new Uint16Array(indices) };
 }
 
-export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: RibbonParts) {
+export function createRibbon({
+  section,
+  pin,
+  canvas,
+  items,
+  onActive,
+  onOpen,
+  still = false,
+}: RibbonParts) {
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
@@ -205,15 +214,15 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
 
-  let still = "";
+  let shownState = "";
   let settled = false;
 
   const draw = (dt: number) => {
     const w = pin.clientWidth;
     const h = pin.clientHeight;
     const state = `${current.toFixed(4)} ${bend.value.toFixed(4)} ${w} ${h} ${canvas.width} ${active} ${cards.filter((target) => target.ready).length}`;
-    if (settled && state === still) return;
-    still = state;
+    if (settled && state === shownState) return;
+    shownState = state;
     let moving = false;
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -221,7 +230,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     gl.uniform2f(u.uS, card.w, card.h);
     gl.uniform1f(u.uV, clamp(bend.value, -1.3, 1.3));
     gl.uniform1f(u.uC, 0);
-    gl.uniform1f(u.uK, narrow ? 0.35 : 1);
+    gl.uniform1f(u.uK, still ? 0 : narrow ? 0.35 : 1);
     gl.uniform1f(u.uY, narrow ? h * 0.14 : h * 0.085);
 
     cards.forEach((target, i) => {

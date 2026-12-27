@@ -19,6 +19,7 @@ body {
   overflow-x: clip;
   background: var(--light);
   color: var(--ink);
+  transition: background-color 0.32s linear;
   font:
     400 17px/1.5 var(--font-sans),
     system-ui,
@@ -102,15 +103,6 @@ html:has(main > [data-tone="dark"]:only-child) body {
 [data-fill][data-pressed]:not(:disabled, [aria-pressed="true"])::before {
   transform: translate(-50%, -50%) scale(1);
   transition: transform 0.5s cubic-bezier(0.3, 0, 0.15, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
 .lip {

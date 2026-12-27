@@ -18,21 +18,21 @@ export function HeroLens({ colour, className }: { colour: string; className: str
     const names = [...(hero?.querySelectorAll<HTMLElement>("h1 span") ?? [])];
     const showPlain = () => root.removeAttribute("data-gl");
 
-    if (
-      !element ||
-      !hero ||
-      !photo ||
-      names.length !== 2 ||
-      !prefersMotion() ||
-      !supportsWebGL2()
-    ) {
+    if (!element || !hero || !photo || names.length !== 2 || !supportsWebGL2()) {
       showPlain();
       return;
     }
 
     let lens: ReturnType<typeof createHeroLens> = null;
     try {
-      lens = createHeroLens({ hero, canvas: element, photo, names, colour });
+      lens = createHeroLens({
+        hero,
+        canvas: element,
+        photo,
+        names,
+        colour,
+        still: !prefersMotion(),
+      });
     } catch {
       lens = null;
     }

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import { animateMark, markPath, MARKS, type MarkIntro, type MarkName } from "@/lib/lens-mark";
-import { whenMotionAllowed } from "@/lib/motion";
+import { prefersMotion } from "@/lib/motion";
 
 type LogoProps = {
   mark?: MarkName;
@@ -27,14 +27,13 @@ export function Logo({ mark = "logo", power = 0.5, intro, tint = false }: LogoPr
     const shape = ink.current;
     const host = image?.parentElement;
     if (!image || !shape || !host) return;
-    const start = from === undefined || rest === undefined ? undefined : { from, rest };
-    return whenMotionAllowed(() =>
-      animateMark(
-        { host, svg: image, ink: shape, tint: glass.current, eye: eye.current },
-        mark,
-        power,
-        start,
-      ),
+    const start =
+      from === undefined || rest === undefined || !prefersMotion() ? undefined : { from, rest };
+    return animateMark(
+      { host, svg: image, ink: shape, tint: glass.current, eye: eye.current },
+      mark,
+      power,
+      start,
     );
   }, [mark, power, from, rest]);
 

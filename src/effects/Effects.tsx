@@ -52,20 +52,16 @@ export function Effects() {
     };
   }, []);
 
-  useEffect(
-    () =>
-      whenMotionAllowed(() => {
-        const stopScroll = smoothScroll();
-        const stopStrings = trackStrings();
-        const stopPreview = trackPreview();
-        return () => {
-          stopScroll();
-          stopStrings();
-          stopPreview();
-        };
-      }),
-    [],
-  );
+  useEffect(() => whenMotionAllowed(smoothScroll), []);
+
+  useEffect(() => {
+    const stopStrings = trackStrings();
+    const stopPreview = trackPreview();
+    return () => {
+      stopStrings();
+      stopPreview();
+    };
+  }, []);
 
   useEffect(() => {
     const lenis = getLenis();

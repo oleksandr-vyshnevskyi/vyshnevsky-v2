@@ -49,7 +49,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
   const [caption, setCaption] = useState(0);
 
   useEffect(() => {
-    if (!prefersMotion() || !supportsWebGL2()) return;
+    if (!supportsWebGL2()) return;
     const frame = requestAnimationFrame(() => setMode("ribbon"));
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -66,6 +66,7 @@ export function WorkShowcase({ items, text, missing, allHref }: ShowcaseProps) {
         items: items.map(({ texture, video }) => ({ image: texture, video })),
         onActive: setActive,
         onOpen: () => openLink.current?.click(),
+        still: !prefersMotion(),
       });
     } catch {
       ribbon.current = null;

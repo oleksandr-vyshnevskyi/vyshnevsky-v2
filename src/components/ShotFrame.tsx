@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { clamp } from "@/lib/math";
-import { prefersMotion, whenMotionAllowed } from "@/lib/motion";
+import { prefersMotion } from "@/lib/motion";
 import { attachLoupe } from "@/webgl/loupe";
 import { Picture } from "./Picture";
 import styles from "./ShotFrame.module.css";
@@ -66,13 +66,11 @@ export function ShotFrame({
     const element = frame.current;
     const area = pane.current;
     if (!element || !area || !window.matchMedia("(hover: hover)").matches) return;
-    return whenMotionAllowed(() => {
-      loupe.current = attachLoupe(element, area);
-      return () => {
-        loupe.current?.destroy();
-        loupe.current = null;
-      };
-    });
+    loupe.current = attachLoupe(element, area);
+    return () => {
+      loupe.current?.destroy();
+      loupe.current = null;
+    };
   }, []);
 
   const zoom = (on: boolean, at?: { x: number; y: number }) => {
@@ -98,7 +96,7 @@ export function ShotFrame({
     if (shown === current || incoming !== null) return;
     const area = pane.current;
     const next = area?.querySelectorAll("img")[shown];
-    if (!area || !next || !prefersMotion()) {
+    if (!area || !next) {
       const frameId = requestAnimationFrame(() => setCurrent(shown));
       return () => cancelAnimationFrame(frameId);
     }
@@ -106,9 +104,22 @@ export function ShotFrame({
       if (zoomed) zoom(false);
       setIncoming(shown);
       const side = shown > current ? "100%" : "0%";
+      const fade = !prefersMotion();
       next.style.zIndex = "1";
-      next.style.clipPath = `circle(0px at ${side} 50%)`;
+      if (fade) next.style.opacity = "0";
+      else next.style.clipPath = `circle(0px at ${side} 50%)`;
       await Promise.race([next.decode().catch(() => {}), new Promise((r) => setTimeout(r, 500))]);
+      if (fade) {
+        await next
+          .animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" })
+          .finished.catch(() => {});
+        next.style.removeProperty("opacity");
+        next.style.removeProperty("z-index");
+        if (gone.current) return;
+        setCurrent(shown);
+        setIncoming(null);
+        return;
+      }
       const far = Math.hypot(area.offsetWidth, area.offsetHeight / 2) + 10;
       const start = performance.now();
       await new Promise<void>((resolve) => {
