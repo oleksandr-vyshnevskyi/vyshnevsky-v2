@@ -127,6 +127,8 @@ export function createRibbon({
   let narrow = false;
   let current = 0;
   let previous = 0;
+  let raw = 0;
+  let rawPrevious = -1;
   let active = -1;
   let inView = false;
   let idle = 0;
@@ -203,11 +205,11 @@ export function createRibbon({
     const h = pin.clientHeight;
     const ratio = pixelRatio();
     if (narrow) {
-      const width = w * 0.84;
-      card = { w: width, h: Math.min(width * 0.8, h * 0.4), gap: width * 0.055 };
+      const width = w * 0.84 * (still ? 0.94 : 1);
+      card = { w: width, h: Math.min(width * 0.8, h * 0.4), gap: width * (still ? 0.08 : 0.055) };
     } else {
-      const width = Math.min(w * 0.6, (h * 0.56 * 16) / 9);
-      card = { w: width, h: (width * 9) / 16, gap: width * 0.055 };
+      const width = Math.min(w * 0.6, (h * 0.56 * 16) / 9) * (still ? 0.9 : 1);
+      card = { w: width, h: (width * 9) / 16, gap: width * (still ? 0.08 : 0.055) };
     }
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
@@ -274,24 +276,35 @@ export function createRibbon({
     const was = inView;
     inView = box.top < height && box.bottom > 0;
     if (box.top < height * 2.5) cards.forEach(load);
-    current = clamp((-box.top / Math.max(1, span()) - 0.04) / 0.92, 0, 1) * last;
+    raw = clamp((-box.top / Math.max(1, span()) - 0.04) / 0.92, 0, 1) * last;
+    if (rawPrevious < 0) rawPrevious = current = raw;
+    const rawSpeed = (raw - rawPrevious) / dt;
+    rawPrevious = raw;
+    if (still) {
+      const goal = idle > 0.12 ? Math.round(raw) : raw;
+      current += (goal - current) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(goal - current) < 0.0005) current = goal;
+    } else {
+      current = raw;
+    }
 
     if (!inView) {
       if (was) play(-1);
+      current = raw;
       previous = current;
       return;
     }
     const speed = (current - previous) / dt;
-    const nearest = Math.round(current);
+    const nearest = Math.round(still ? raw : current);
     if (nearest !== active) setActive(nearest);
     else if (!was) play(active);
     bend.step(clamp(speed * 0.2, -0.9, 0.9), dt);
     draw(dt);
 
     const pinned = box.top < -8 && box.bottom > height + 8;
-    idle = Math.abs(speed) < 0.02 && !dragging ? idle + dt : 0;
+    idle = Math.abs(still ? rawSpeed : speed) < 0.02 && !dragging ? idle + dt : 0;
     if (Math.abs(speed) > 0.05) aimed = false;
-    if (pinned && idle > 0.07 && !aimed && Math.abs(current - nearest) > 0.01) {
+    if (!still && pinned && idle > 0.07 && !aimed && Math.abs(current - nearest) > 0.01) {
       aimed = true;
       scrollToY(yOf(nearest), { duration: 0.75 });
     }

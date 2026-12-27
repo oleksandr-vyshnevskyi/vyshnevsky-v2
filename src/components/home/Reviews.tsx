@@ -63,14 +63,29 @@ export function Reviews({ locale, text }: ReviewsProps) {
     busy.current = true;
     if (!prefersMotion()) {
       const leaving = area.children[shown] as HTMLElement | undefined;
-      await leaving
-        ?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in" })
-        .finished.catch(() => {});
-      setShown(next);
+      setIncoming(next);
       await new Promise((resolve) => requestAnimationFrame(resolve));
-      await figure
-        .animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" })
-        .finished.catch(() => {});
+      await Promise.all([
+        leaving
+          ?.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 320,
+            easing: "cubic-bezier(0.4, 0, 1, 1)",
+            fill: "forwards",
+          })
+          .finished.catch(() => {}),
+        figure
+          .animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 520,
+            delay: 140,
+            easing: "cubic-bezier(0, 0, 0.2, 1)",
+            fill: "backwards",
+          })
+          .finished.catch(() => {}),
+      ]);
+      setShown(next);
+      setIncoming(null);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      leaving?.getAnimations().forEach((animation) => animation.cancel());
       busy.current = false;
       return;
     }

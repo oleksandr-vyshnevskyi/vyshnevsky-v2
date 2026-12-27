@@ -125,6 +125,8 @@ export const pl: Dictionary = {
   },
   projects: {
     title: "Wszystkie projekty",
+    filters: "Filtry",
+    remove: "Usuń filtr",
     stack: "Stack",
     type: "Rodzaj",
     all: "Wszystkie",

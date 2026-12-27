@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Picture } from "@/components/Picture";
 import type { Dictionary, ProjectGroup } from "@/content/types";
 import {
@@ -72,6 +72,9 @@ export function ProjectIndex({ rows, text, locale }: Props) {
     return rows.some((row) => matches(row, read)) ? read : { stack: null, group: null };
   }, [rows, search]);
   const listRef = useRef<HTMLUListElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  const [open, setOpen] = useState(false);
   const before = useRef<Map<string, number> | null>(null);
   const run = useRef(0);
 
@@ -182,7 +185,8 @@ export function ProjectIndex({ rows, text, locale }: Props) {
     shown.size === rows.length
       ? fill(text.whole[plural] ?? text.whole.other, { n: rows.length })
       : fill(text.part, { shown: shown.size, total: rows.length });
-  const filtered = Boolean(filter.stack || filter.group);
+  const active = Number(Boolean(filter.stack)) + Number(Boolean(filter.group));
+  const filtered = active > 0;
 
   const option = (label: string, next: Filter, pressed: boolean, track: string) => {
     const total = count(next);
@@ -205,37 +209,92 @@ export function ProjectIndex({ rows, text, locale }: Props) {
 
   return (
     <>
-      <div className={styles.filters}>
-        <div role="group" aria-label={text.stack} className={styles.group}>
-          <span aria-hidden="true">{text.stack}</span>
-          <div>
-            {option(text.all, { ...filter, stack: null }, !filter.stack, "stack:all")}
-            {stackKeys.map((key) =>
-              option(
-                text.stacks[key],
-                { ...filter, stack: key },
-                filter.stack === key,
-                `stack:${key}`,
-              ),
-            )}
-          </div>
-        </div>
-        <div role="group" aria-label={text.type} className={styles.group}>
-          <span aria-hidden="true">{text.type}</span>
-          <div>
-            {option(text.all, { ...filter, group: null }, !filter.group, "type:all")}
-            {groupKeys.map((key) =>
-              option(
-                text.groups[key],
-                { ...filter, group: key },
-                filter.group === key,
-                `type:${key}`,
-              ),
-            )}
-          </div>
-        </div>
+      <div className={styles.bar}>
         <p className={styles.status}>
           <span aria-live="polite">{status}</span>
+          {filter.stack && (
+            <button
+              type="button"
+              className={styles.chip}
+              aria-label={`${text.remove}: ${text.stacks[filter.stack]}`}
+              onClick={() => choose({ ...filter, stack: null })}
+              data-track="filter"
+              data-track-to="stack:all"
+            >
+              {text.stacks[filter.stack]}
+              <i aria-hidden="true" />
+            </button>
+          )}
+          {filter.group && (
+            <button
+              type="button"
+              className={styles.chip}
+              aria-label={`${text.remove}: ${text.groups[filter.group]}`}
+              onClick={() => choose({ ...filter, group: null })}
+              data-track="filter"
+              data-track-to="type:all"
+            >
+              {text.groups[filter.group]}
+              <i aria-hidden="true" />
+            </button>
+          )}
+        </p>
+        <button
+          ref={toggle}
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((value) => !value)}
+          data-track="filter"
+          data-track-to={open ? "close" : "open"}
+        >
+          {text.filters}
+          {active > 0 && <sup>{active}</sup>}
+          <i aria-hidden="true" />
+        </button>
+      </div>
+
+      <div
+        id={panelId}
+        className={styles.panel}
+        data-open={open || undefined}
+        inert={!open}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          setOpen(false);
+          toggle.current?.focus();
+        }}
+      >
+        <div className={styles.groups}>
+          <div role="group" aria-label={text.stack} className={styles.group}>
+            <span aria-hidden="true">{text.stack}</span>
+            <div>
+              {option(text.all, { ...filter, stack: null }, !filter.stack, "stack:all")}
+              {stackKeys.map((key) =>
+                option(
+                  text.stacks[key],
+                  { ...filter, stack: key },
+                  filter.stack === key,
+                  `stack:${key}`,
+                ),
+              )}
+            </div>
+          </div>
+          <div role="group" aria-label={text.type} className={styles.group}>
+            <span aria-hidden="true">{text.type}</span>
+            <div>
+              {option(text.all, { ...filter, group: null }, !filter.group, "type:all")}
+              {groupKeys.map((key) =>
+                option(
+                  text.groups[key],
+                  { ...filter, group: key },
+                  filter.group === key,
+                  `type:${key}`,
+                ),
+              )}
+            </div>
+          </div>
           {filtered && (
             <button
               type="button"
@@ -247,7 +306,7 @@ export function ProjectIndex({ rows, text, locale }: Props) {
               {text.reset}
             </button>
           )}
-        </p>
+        </div>
       </div>
 
       <ul className={styles.index} ref={listRef}>

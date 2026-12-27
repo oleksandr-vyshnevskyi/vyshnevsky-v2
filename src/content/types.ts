@@ -37,6 +37,8 @@ export type Dictionary = {
   };
   projects: {
     title: string;
+    filters: string;
+    remove: string;
     stack: string;
     type: string;
     all: string;
