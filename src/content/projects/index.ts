@@ -14,6 +14,12 @@ import { dream } from "./dream-apart";
 import { ski } from "./skicarv";
 import { vr } from "./vr-lounge";
 import { karma } from "./karma-hair-transplant";
+import { opony } from "./oponyplus";
+import { iml } from "./iml-technology";
+import { crm } from "./crm-calendar";
+import { restaurant } from "./restaurant-business";
+import { matrix } from "./matrix-technology";
+import { finsweet } from "./finsweet";
 
 export const projects: Project[] = [
   domek,
@@ -21,16 +27,22 @@ export const projects: Project[] = [
   adAerospace,
   strata,
   halny,
+  opony,
   shelf,
   qbl,
   htp,
   kaas,
+  crm,
   levantine,
   nations,
   dream,
   ski,
   vr,
   karma,
+  iml,
+  matrix,
+  restaurant,
+  finsweet,
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);

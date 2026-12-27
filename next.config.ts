@@ -9,8 +9,7 @@ const nextConfig: NextConfig = {
     localPatterns: [{ pathname: "/media/**", search: "" }],
   },
   async redirects() {
-    const dropped =
-      "casehug|digital-journalism-csa|finsweet|matrix-technology|restaurant-business|swiperoulette";
+    const dropped = "casehug|digital-journalism-csa|swiperoulette";
     const pages = (prefix: string, home: string) => [
       { source: `${prefix}/index.html`, destination: home, permanent: true },
       { source: `${prefix}/privacy`, destination: home, permanent: true },

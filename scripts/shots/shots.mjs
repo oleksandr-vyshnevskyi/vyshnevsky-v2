@@ -326,4 +326,38 @@ export const shots = {
       ],
     },
   },
+  oponyplus: {
+    cover: top("https://oponyplus.vercel.app/", cover),
+    "screen-1": at("https://oponyplus.vercel.app/", "Policz koszt", 40),
+    "screen-2": at("https://oponyplus.vercel.app/", "Odpowiada, kiedy", 40),
+  },
+  "iml-technology": {
+    cover: top(`${gh}/IMLwebsite.github.io/`, cover),
+    "screen-1": at(`${gh}/IMLwebsite.github.io/`, "W naszych rozwiązaniach", 120),
+    "screen-2": at(`${gh}/IMLwebsite.github.io/`, "Nasze produkty", 120),
+  },
+  "crm-calendar": {
+    cover: top(`${gh}/CRM.github.io/`, cover),
+    "screen-1": at(`${gh}/CRM.github.io/`, "Introducing the future", 120),
+    "screen-2": at(`${gh}/CRM.github.io/`, "subscription Plans", 120),
+  },
+  "restaurant-business": {
+    cover: top(`${gh}/Restaurant-Busienss.github.io/`, cover),
+    "screen-1": at(`${gh}/Restaurant-Busienss.github.io/`, "Галерея", 80),
+    "screen-2": at(`${gh}/Restaurant-Busienss.github.io/`, "Наше меню", 80),
+  },
+  "matrix-technology": {
+    cover: { size: cover, steps: [{ goto: "http://matrix.dreamerstudio.pl/" }, { wait: 4000 }] },
+    "screen-1": at("http://matrix.dreamerstudio.pl/", "Our products", 80),
+    "screen-2": at("http://matrix.dreamerstudio.pl/", "We design new solutions", 80),
+  },
+  finsweet: {
+    cover: top(`${gh}/finsweetwebsiteoleksandr.github.io/home.html`, cover),
+    "screen-1": at(`${gh}/finsweetwebsiteoleksandr.github.io/home.html`, "What we do", 100),
+    "screen-2": at(
+      `${gh}/finsweetwebsiteoleksandr.github.io/home.html`,
+      "How we spend your donations",
+      100,
+    ),
+  },
 };

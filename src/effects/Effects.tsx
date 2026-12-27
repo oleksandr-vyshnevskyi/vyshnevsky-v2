@@ -32,6 +32,13 @@ export function Effects() {
   useEffect(() => trackFill(), []);
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reload = () => window.location.reload();
+    media.addEventListener("change", reload);
+    return () => media.removeEventListener("change", reload);
+  }, []);
+
+  useEffect(() => {
     const restore = () => {
       const y = takePlace();
       if (y !== null) scrollToY(y, { immediate: true });

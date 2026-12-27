@@ -76,10 +76,15 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
   let touchUntil = 0;
   let ready = false;
   let disposed = false;
+  let cap = 2;
+  let since = 0;
+  let sampled = 0;
+  let slow = 0;
+  const hover = window.matchMedia("(hover: hover)");
 
   const measure = () => {
     const box = hero.getBoundingClientRect();
-    size = { w: hero.clientWidth, h: hero.clientHeight, ratio: pixelRatio() };
+    size = { w: hero.clientWidth, h: hero.clientHeight, ratio: Math.min(pixelRatio(), cap) };
     canvas.width = Math.round(size.w * size.ratio);
     canvas.height = Math.round(size.h * size.ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -137,7 +142,7 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
     lens.time += dt;
 
     const manual = pointer.x > 0 && pointer.y < h - window.scrollY && !pointer.overUi;
-    const auto = !window.matchMedia("(hover: hover)").matches || !pointer.moved;
+    const auto = !hover.matches || !pointer.moved;
     let targetX: number;
     let targetY: number;
     let targetRadius = Math.min(w, h) * (narrow ? 0.25 : 0.185);
@@ -207,15 +212,33 @@ export function createHeroLens({ hero, canvas, photo, names, colour }: HeroLensP
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  const tick = (_time: number, delta: number) => {
-    if (window.scrollY < size.h && !document.hidden) draw(clamp(delta / 1000, 0.001, 0.05));
-  };
-
   const resize = () => {
     if (!ready) return;
     measure();
     typeset();
     draw(0);
+  };
+
+  const watch = (delta: number) => {
+    since += delta;
+    if (since < 2000 || size.ratio <= 1) return;
+    sampled += delta;
+    if (delta > 25) slow += delta;
+    if (sampled < 2000) return;
+    if (slow / sampled > 0.6) {
+      cap = Math.max(1, size.ratio - 0.5);
+      resize();
+    }
+    sampled = slow = 0;
+  };
+
+  const tick = (_time: number, delta: number) => {
+    if (window.scrollY >= size.h || document.hidden) {
+      sampled = slow = 0;
+      return;
+    }
+    draw(clamp(delta / 1000, 0.001, 0.05));
+    watch(delta);
   };
 
   const options = { signal: listeners.signal, passive: true };

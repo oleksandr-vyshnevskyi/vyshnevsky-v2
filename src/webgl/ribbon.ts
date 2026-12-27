@@ -205,9 +205,16 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
 
+  let still = "";
+  let settled = false;
+
   const draw = (dt: number) => {
     const w = pin.clientWidth;
     const h = pin.clientHeight;
+    const state = `${current.toFixed(4)} ${bend.value.toFixed(4)} ${w} ${h} ${canvas.width} ${active} ${cards.filter((target) => target.ready).length}`;
+    if (settled && state === still) return;
+    still = state;
+    let moving = false;
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(u.uR, w, h);
@@ -225,6 +232,13 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
       const video = target.video;
       const live = !!video && video.readyState >= 2 && !video.paused && video.currentTime > 0.05;
       target.fade = mix(target.fade, live ? 1 : 0, 1 - Math.exp(-dt * 4));
+      if (
+        live ||
+        Math.abs(target.shown - (target.ready ? 1 : 0)) > 0.002 ||
+        Math.abs(target.lit - (i === active ? 1 : 0)) > 0.002 ||
+        Math.abs(target.fade - (live ? 1 : 0)) > 0.002
+      )
+        moving = true;
 
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, target.motion ?? target.still);
@@ -240,6 +254,7 @@ export function createRibbon({ section, pin, canvas, items, onActive, onOpen }: 
       gl.uniform1f(u.uD, mix(0.25, 1, target.shown));
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     });
+    settled = !moving && !dragging;
   };
 
   const tick = (_time: number, delta: number) => {
