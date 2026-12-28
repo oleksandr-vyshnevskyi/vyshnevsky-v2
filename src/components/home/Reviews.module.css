@@ -1,6 +1,7 @@
 .reviews {
   position: relative;
-  background: var(--lens);
+  background: var(--tone, var(--lens));
+  transition: background-color 0.45s;
   color: var(--cream);
 }
 

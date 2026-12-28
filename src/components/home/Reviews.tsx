@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { useRef, useState, type CSSProperties, type MouseEvent, type TouchEvent } from "react";
 import { clamp } from "@/lib/math";
 import { prefersMotion } from "@/lib/motion";
 import { Lip } from "@/components/Lip";
@@ -145,8 +145,13 @@ export function Reviews({ locale, text }: ReviewsProps) {
       aria-roledescription="carousel"
       aria-label={text.title}
       data-tone="dark"
+      style={
+        {
+          "--tone": (incoming ?? shown) % 2 ? "var(--lens-deep)" : "var(--lens)",
+        } as CSSProperties
+      }
     >
-      <Lip colour="var(--lens)" />
+      <Lip colour="var(--tone)" />
       <div
         ref={deck}
         className={styles.deck}
